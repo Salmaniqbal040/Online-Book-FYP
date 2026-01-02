@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "243354783840",
+    "project_id": "notateapp-f5fc8",
+    "storage_bucket": "notateapp-f5fc8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243354783840:android:51e7b732601a6c409b7305",
+        "android_client_info": {
+          "package_name": "com.example.online_book_shop_fyp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAR1BShUTPJpHngbK8mrCzAMOTmyhhcfyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
