@@ -1,237 +1,103 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:online_book_shop_fyp/screens/check_out_screens/add_address_screen/add_address_screen_controller.dart';
 import 'package:online_book_shop_fyp/screens/check_out_screens/select_area_screen/select_area_screen.dart';
 import 'package:online_book_shop_fyp/widgets/customBigButton.dart';
+import 'package:online_book_shop_fyp/widgets/customtextfield.dart';
 
 import '../../../utils/constants.dart';
 
 class AddAddressScreen extends StatelessWidget {
   const AddAddressScreen({super.key});
 
+
+
   @override
   Widget build(BuildContext context) {
+    final _controller = Get.put(AddAddressScreenController());
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 23, right: 23),
         child: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               children: [
-              const SizedBox(
-              height: 28
-            ),
-            Row(
-              children: [
-                InkWell(
-                    onTap: () {
-                       Get.back();
-                    },
-                    child: const Icon(Icons.arrow_back_ios)),
-                const SizedBox(
-                  width: 12,
-                ),
-                const Text(
-                  'Add Address',
-                  style: TextStyle(
-                      color: AppColors.BROWN,
-                      fontSize: 24,
-                      fontFamily: AppFonts.INTER_Medium),
-                )
-              ],
-            ),
-            const SizedBox(height: 28),
-            Container(
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: const Color(0xffDDDDDD))),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                child: TextFormField(
-                  cursorColor: AppColors.BLACK,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Title (Home,Office..)',
-                      hintStyle: TextStyle(fontSize: 17,
-                          color: const Color(0xff000000).withOpacity(.50))
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: const Color(0xffDDDDDD))),
-              child: Padding(
-                padding:  const EdgeInsets.only(left: 21, top: 14, bottom: 15,right: 10),
-                child: Row(
+                const SizedBox(height: 28),
+                Row(
                   children: [
-                    InkWell( onTap: (){
-                      Get.to(()=>SelectAreaScreen());
-                    },
-                      child: Text('Select Area', style: TextStyle(
-                        fontSize: 17, color: const Color(0xff000000).withOpacity(.50),)
+                    InkWell(
+                      onTap: () {
+                        Get.back();
+                      },
+                      child: const Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.DEEP_BLUE,
                       ),
                     ),
-                    const Spacer(),
-                    SvgPicture.asset(AppAssets.ARROW_DOWN_ICON),
+                    const SizedBox(width: 12),
+                    const Text(
+                      'Add Address',
+                      style: TextStyle(
+                        color: AppColors.NEWOFF,
+                        fontSize: 24,
+                        fontFamily: AppFonts.INTER_Medium,
+                      ),
+                    ),
                   ],
                 ),
-              ),),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Block',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
+                const SizedBox(height: 28),
+                CustomTextField(hintText: 'Title (Home,Office..)',controller: _controller.titleController,),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Block',controller: _controller.blockController,),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Street Name',controller: _controller.streetNumberController,),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Avenue',controller: _controller.avenueController,),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'House/Building',controller: _controller.houseController),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Floor',controller: _controller.floorController),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Apartment/Flat',controller: _controller.flatController),
+                const SizedBox(height: 20),
+                CustomTextField(hintText: 'Phone Number',controller: _controller.phoneNumberController,),
+
+                const SizedBox(height: 20),
+                TextFormField(
+                  controller:  _controller.descriptionController,
+                  maxLines: 4,
+                  cursorColor: AppColors.NEWOFF,
+                  style: TextStyle(color: AppColors.NEWOFF,fontSize: 16),
+                  decoration: InputDecoration(
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(4),
+                      borderSide: BorderSide(color: AppColors.NEWOFF, width: 1),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(4),
+                      borderSide: BorderSide(color: AppColors.NEWOFF, width: 1),
+                    ),
+                    hintText: 'Extra Description',
+                    hintStyle: TextStyle(
+                      fontSize: 17,
+                      color: AppColors.LIGHT_GREY_N,
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Street Name',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
+                const SizedBox(height: 20),
+
+                InkWell(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: CustomBigButton(
+                    text: 'Save',
+                    onTap: () => _controller.saveAddress(),
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Avenue',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'House/Building',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Floor',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Apartment/Flat',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Extra Description',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xffDDDDDD))),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 21, top: 4, bottom: 0),
-                  child: TextFormField(
-                    cursorColor: AppColors.BLACK,
-                    decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Phone Number',
-                        hintStyle: TextStyle(fontSize: 17, color: const Color(
-                            0xff000000).withOpacity(.50))
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              InkWell(
-                onTap: (){
-                  Get.back();
-                },
-                  child: CustomBigButton(text: 'Save')),
-              const SizedBox(height: 10),
+                const SizedBox(height: 10),
               ],
             ),
           ),

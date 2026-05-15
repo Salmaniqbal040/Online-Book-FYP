@@ -15,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       key: _controller.scaffoldkey,
       body: SingleChildScrollView(
         child: Column(
@@ -24,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
             Container(
               height: 144,
               decoration: const BoxDecoration(
-                  color: AppColors.BROWN,
+                  color: AppColors.DEEP_BLUE,
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(15),
                     bottomRight: Radius.circular(15),

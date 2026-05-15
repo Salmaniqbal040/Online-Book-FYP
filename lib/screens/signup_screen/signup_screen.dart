@@ -17,146 +17,111 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(SignUpScreenController());
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: GetBuilder<SignUpScreenController>(
           builder: (context) {
             return Padding(
               padding: const EdgeInsets.only(left: 27, right: 27),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 100),
-                    //Center(child: Image.asset(AppAssets.PEN_LOGO)),
-                    GestureDetector(
-                      onTap: () => controller.showDialoge(),
-                      child: Container(
-                        height: 100,
-                        width: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.grey),
-                        ),
-                        child: controller.image != null
-                            ? ClipRRect(
-                                borderRadius: BorderRadiusGeometry.circular(60),
-                                child: Image.file(
-                                  controller.image!,
-                                  fit: BoxFit.scaleDown,
-                                ),
-                              )
-                            : Icon(
-                                Icons.person,
-                                size: 32,
-                                color: AppColors.LIGHT_GREY,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(height: 100),
+                  //Center(child: Image.asset(AppAssets.PEN_LOGO)),
+                  GestureDetector(
+                    onTap: () => controller.showDialoge(),
+                    child: Container(
+                      height: 100,
+                      width: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.grey),
+                      ),
+                      child: controller.image != null
+                          ? ClipRRect(
+                              borderRadius: BorderRadiusGeometry.circular(60),
+                              child: Image.file(
+                                controller.image!,
+                                fit: BoxFit.scaleDown,
                               ),
-                      ),
+                            )
+                          : Icon(
+                              Icons.person,
+                              size: 32,
+                              color: AppColors.LIGHT_GREY,
+                            ),
                     ),
-                    const SizedBox(height: 35),
-                    CustomTextField(
-                      controller: controller.userNameController,
-                      hintText: 'User Name',
-                      svgPicture: SvgPicture.asset(
-                        AppAssets.USER_ICON,
-                        fit: BoxFit.scaleDown,
+                  ),
+                  const SizedBox(height: 35),
+                  Column(
+                    children: [
+                      CustomTextField(
+                        controller: controller.userNameController,
+                        hintText: 'User Name',
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    TextFormField(
-                      controller: controller.emailController,
-                      decoration: InputDecoration(
+                      const SizedBox(height: 20),
+                      CustomTextField(
+                        controller: controller.emailController,
                         hintText: 'Email',
-                        hintStyle: TextStyle(
-                          color: AppColors.BLACK.withOpacity(.50),
-                          fontSize: 17,
-                          fontFamily: AppFonts.INTER_REGULAR,
-                        ),
-                        prefixIcon: SvgPicture.asset(
-                          AppAssets.EMAIL_ICON,
+                      ),
+                      const SizedBox(height: 20),
+                      CustomTextField(
+                        controller: controller.passwordController,
+                        hintText: 'Password',
+                        isPassword: true,
+                        svgPicture: SvgPicture.asset(
+                          AppAssets.LOCK_ICON,
                           fit: BoxFit.scaleDown,
                         ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(4),
-                          borderSide: const BorderSide(
-                            color: AppColors.GREY,
-                            width: 1,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(4),
-                          borderSide: const BorderSide(
-                            color: AppColors.GREY,
-                            width: 1,
-                          ),
-                        ),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    CustomTextField(
-                      controller: controller.passwordController,
-                      hintText: 'Password',
-                      isPassword: true,
-                      svgPicture: SvgPicture.asset(
-                        AppAssets.LOCK_ICON,
-                        fit: BoxFit.scaleDown,
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  Column(
+                    children: [
+                      CustomBigButton(
+                        text: 'Sign Up',
+                        onTap: () => controller.signUp(),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Text(
-                        'Forgot password?',
-                        style: TextStyle(
-                          color: AppColors.BLACK.withOpacity(.50),
-                          fontSize: 17,
-                          fontFamily: AppFonts.INTER_REGULAR,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    InkWell(
-                      onTap: () {
-                        controller.signUp();
-                        // Get.to(()=>NavigationScreen());
-                      },
-                      child: CustomBigButton(text: 'Sign Up'),
-                    ),
-                    const SizedBox(height: 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          'You have account?',
-                          style: TextStyle(
-                            color: AppColors.BLACK,
-                            fontSize: 13,
-                            fontFamily: AppFonts.INTER_REGULAR,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () => Get.to(LoginScreen()),
-                          child: Container(
-                            decoration: const BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(color: AppColors.BROWN),
-                              ),
+                      const SizedBox(height: 15),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'You have account?',
+                            style: TextStyle(
+                              color: AppColors.CREAM,
+                              fontSize: 13,
+                              fontFamily: AppFonts.INTER_REGULAR,
                             ),
-                            child: const Text(
-                              ' Signin Here',
-                              style: TextStyle(
-                                color: AppColors.BROWN,
-                                fontSize: 13,
-                                fontFamily: AppFonts.INTER_REGULAR,
+                          ),
+                          GestureDetector(
+                            onTap: () => Get.to(LoginScreen()),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(color: AppColors.NEWOFF),
+                                ),
+                              ),
+                              child: const Text(
+                                ' Signin Here',
+                                style: TextStyle(
+                                  color: AppColors.NEWOFF,
+                                  fontSize: 13,
+                                  fontFamily: AppFonts.INTER_REGULAR,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 15),
+
+                ],
               ),
             );
           },

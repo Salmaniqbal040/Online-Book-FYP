@@ -13,10 +13,10 @@ class SplashScreen extends StatelessWidget {
     Get.put(SplashScreenController());
 
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
-        padding: const EdgeInsets.only(left: 26,right: 26),
-        child: Center(child: Image.asset(AppAssets.NOTAT_LOGO)),
+        padding: const EdgeInsets.only(left: 26,right: 26,),
+        child: Center(child: Image.asset(AppAssets.MAIN_LOGO, fit: BoxFit.scaleDown,)),
       ),
     );
   }

@@ -58,6 +58,7 @@ String? phoneNumber;
 
 
 class UserAddress {
+  String? id;
   String? title;
   String? area;
   String? block;
@@ -75,6 +76,7 @@ class UserAddress {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
       data['title'] = title;
+    data['id'] = id;
       data['area'] = area;
     data['block']= block;
     data['streetName']= streetName;
@@ -88,7 +90,7 @@ class UserAddress {
   }
 
    UserAddress.fromJson(Map<String, dynamic> json) {
-
+     id = json['id'];
       title = json['title'];
       area= json['area'];
       block= json['block'];

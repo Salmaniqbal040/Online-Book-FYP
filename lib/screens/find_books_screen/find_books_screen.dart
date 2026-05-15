@@ -19,7 +19,7 @@ class FindBooksScreen extends StatelessWidget {
     final _controller = Get.put(FindBooksScreenController(categoryId: catId));
 
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +105,7 @@ class FindBooksScreen extends StatelessWidget {
                   const Text(
                     'Find Books',
                     style: TextStyle(
-                        color: AppColors.BLACK,
+                        color: AppColors.NEWOFF,
                         fontSize: 24,
                         fontFamily: AppFonts.INTER_Medium),
                   ),
@@ -138,11 +138,12 @@ class FindBooksScreen extends StatelessWidget {
                                     sub.name ?? '',
                                     style: const TextStyle(
                                       fontSize: 13,
+                                      color: AppColors.NEWOFF,
                                       fontFamily: AppFonts.INTER_REGULAR,
                                     ),
                                   ),
 
-                                  SvgPicture.asset(AppAssets.MORE_ARROW),
+                                  SvgPicture.asset(AppAssets.MORE_ARROW,color: AppColors.NEWOFF  ,),
                                 ],
                               ),
                             ),

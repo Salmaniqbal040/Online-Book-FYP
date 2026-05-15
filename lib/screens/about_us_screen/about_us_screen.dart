@@ -8,7 +8,7 @@ class AboutUsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 23, right: 23),
@@ -20,19 +20,19 @@ class AboutUsScreen extends StatelessWidget {
                 Row(
                   children: [
                     InkWell(
-                        onTap: () {
-                          Get.back();
-                        },
-                        child: const Icon(Icons.arrow_back_ios)),
-                    const SizedBox(
-                      width: 12,
+                      onTap: () {
+                        Get.back();
+                      },
+                      child: const Icon(Icons.arrow_back_ios),
                     ),
+                    const SizedBox(width: 12),
                     const Text(
                       'About Us',
                       style: TextStyle(
-                          color: AppColors.BROWN,
-                          fontSize: 24,
-                          fontFamily: AppFonts.INTER_Medium),
+                        color: AppColors.BROWN,
+                        fontSize: 24,
+                        fontFamily: AppFonts.INTER_Medium,
+                      ),
                     ),
                   ],
                 ),
@@ -50,20 +50,21 @@ class AboutUsScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 const Text(
                   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
-                ),  const Text(
-                  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
                 ),
-                const SizedBox(height: 8),
                 const Text(
-                  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
-                ),  const Text(
                   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
                 ),
-
+                const Text(
+                  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a ",
+                ),
               ],
             ),
           ),

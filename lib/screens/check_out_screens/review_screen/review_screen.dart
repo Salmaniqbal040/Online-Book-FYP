@@ -6,6 +6,8 @@ import 'package:online_book_shop_fyp/screens/check_out_screens/order_place_scree
 import 'package:online_book_shop_fyp/utils/constants.dart';
 import 'package:online_book_shop_fyp/widgets/customBigButton.dart';
 
+import '../../../network_sevices/stripe_services.dart' show StripeService;
+
 class ReviewScreen extends StatelessWidget {
    ReviewScreen({super.key});
 
@@ -15,7 +17,7 @@ class ReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 23, right: 23),
@@ -298,61 +300,61 @@ class ReviewScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 10, right: 10, top: 14),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(' Debit Card',style: TextStyle(color: AppColors.BLACK,fontSize: 14),),
-                      Spacer(),
-                      Text(
-                        'Edit',
-                        style:
-                        TextStyle(color: AppColors.BROWN, fontSize: 14),
-                      )
-
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: double.infinity,
-                  //height: 112,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                          color: const Color(0xff263238).withOpacity(.12))),
-                  child: Padding(
-                      padding: const EdgeInsets.only(
-                          top: 9, left: 8, bottom: 9, right: 8),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(AppAssets.CARD_ICON),
-                          const Spacer(),
-
-                          const Text(
-                            '1234  5678  9012  8765',
-                            style:
-                            TextStyle(color: AppColors.BLACK, fontSize: 16),
-                          ),
-
-                          const Spacer(),
-                          Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(3),
-                                border:
-                                Border.all(color: const Color(0xffDDDDDD))),
-                            child: const Padding(
-                              padding: EdgeInsets.only(
-                                  left: 13, right: 12, top: 4, bottom: 4),
-                              child: Text('CVC'),
-                            ),
-                          )
-                        ],
-                      )),
-                ),
+                // const Padding(
+                //   padding: EdgeInsets.only(left: 10, right: 10, top: 14),
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.start,
+                //     children: [
+                //       Text(' Debit Card',style: TextStyle(color: AppColors.BLACK,fontSize: 14),),
+                //       Spacer(),
+                //       Text(
+                //         'Edit',
+                //         style:
+                //         TextStyle(color: AppColors.BROWN, fontSize: 14),
+                //       )
+                //
+                //     ],
+                //   ),
+                // ),
+                // const SizedBox(
+                //   height: 10,
+                // ),
+                // Container(
+                //   width: double.infinity,
+                //   //height: 112,
+                //   decoration: BoxDecoration(
+                //       borderRadius: BorderRadius.circular(6),
+                //       border: Border.all(
+                //           color: const Color(0xff263238).withOpacity(.12))),
+                //   child: Padding(
+                //       padding: const EdgeInsets.only(
+                //           top: 9, left: 8, bottom: 9, right: 8),
+                //       child: Row(
+                //         children: [
+                //           SvgPicture.asset(AppAssets.CARD_ICON),
+                //           const Spacer(),
+                //
+                //           const Text(
+                //             '1234  5678  9012  8765',
+                //             style:
+                //             TextStyle(color: AppColors.BLACK, fontSize: 16),
+                //           ),
+                //
+                //           const Spacer(),
+                //           Container(
+                //             decoration: BoxDecoration(
+                //                 borderRadius: BorderRadius.circular(3),
+                //                 border:
+                //                 Border.all(color: const Color(0xffDDDDDD))),
+                //             child: const Padding(
+                //               padding: EdgeInsets.only(
+                //                   left: 13, right: 12, top: 4, bottom: 4),
+                //               child: Text('CVC'),
+                //             ),
+                //           )
+                //         ],
+                //       )),
+                // ),
 
                 const SizedBox(height: 61),
                 const Text(
@@ -491,8 +493,20 @@ class ReviewScreen extends StatelessWidget {
                   height: 20,
                 ),
                 InkWell(
-                  onTap: (){
-                    Get.to(()=>const OrderPlaceScreen());
+                  onTap: () async {
+                    String? paymentId = await StripeService.chargeAmount(1000);
+
+                    if (paymentId != null) {
+                      // ✅ Payment successful
+                  print("Payment ID: $paymentId");
+
+                      Get.to(() => const OrderPlaceScreen());
+                    } else {
+                      // ❌ Payment failed or cancelled
+                      Get.snackbar("Payment Failed", "Transaction was not completed");
+                    }
+                    // await StripeService.chargeAmount(1000);
+                    // Get.to(()=>const OrderPlaceScreen());
                   },
                     child: CustomBigButton(text: 'Place Order')),
                 const SizedBox(height: 5),

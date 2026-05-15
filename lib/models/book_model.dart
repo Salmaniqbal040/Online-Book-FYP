@@ -14,6 +14,7 @@ class BookModel {
   String? subCategoryId;
   List<String>? likedBy;
   int? stock;
+
   Timestamp? createdAt;
 
   BookModel();
@@ -30,6 +31,7 @@ class BookModel {
     data['subCategoryId'] = subCategoryId;
     data['likedBy'] = likedBy ?? [];
     data['stock'] = stock;
+
     data['createdAt'] = createdAt ?? FieldValue.serverTimestamp();
     return data;
   }
@@ -48,6 +50,7 @@ class BookModel {
         ? List<String>.from(json['likedBy'])
         : [];
     stock = json['stock'];
+
     createdAt = json['createdAt'];
   }
 }

@@ -15,7 +15,7 @@ class PaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 23, right: 23),
@@ -268,95 +268,95 @@ class PaymentScreen extends StatelessWidget {
                 const SizedBox(
                   height: 18,
                 ),
-                Padding(
-                    padding: const EdgeInsets.only(left: 10, right: 10),
-                    child: Align(
-                      alignment: Alignment.topRight,
-                      child: InkWell(
-                        onTap: () {
-                          Get.to(() => const NewCardScreen());
-                        },
-                        child: Container(
-                            decoration: const BoxDecoration(
-                                border: Border(
-                                    bottom: BorderSide(
-                                        width: 1, color: AppColors.BROWN))),
-                            child: const Text(
-                              '+ New Card',
-                              style: TextStyle(
-                                  color: AppColors.BROWN, fontSize: 16),
-                            )),
-                      ),
-                    )),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 10, top: 18),
-                  child: Row(
-                    children: [
-                      Text(
-                        'Select Credit or Debit Card',
-                        style: TextStyle(
-                            color: const Color(
-                              0xff263238,
-                            ).withOpacity(.5),
-                            fontSize: 13),
-                      ),
-                      const Spacer(),
-                      SvgPicture.asset(AppAssets.ARROW_DOWN_ICON),
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: double.infinity,
-                  //height: 112,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                          color: const Color(0xff263238).withOpacity(.12))),
-                  child: Padding(
-                      padding: const EdgeInsets.only(
-                          top: 9, left: 8, bottom: 9, right: 8),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(AppAssets.CARD_ICON),
-                          const Spacer(),
-                          // const SizedBox(
-                          //   width: 18,
-                          // ),
-                          const Text(
-                            '1234  5678  9012  8765',
-                            style:
-                                TextStyle(color: AppColors.BLACK, fontSize: 16),
-                          ),
-                          // SizedBox(
-                          //   width: 8,
-                          // ),
-                          const Spacer(),
-                          Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(3),
-                                border:
-                                    Border.all(color: const Color(0xffDDDDDD))),
-                            child: const Padding(
-                              padding: EdgeInsets.only(
-                                  left: 13, right: 12, top: 4, bottom: 4),
-                              child: Text('CVC'),
-                            ),
-                          )
-                        ],
-                      )),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Text(
-                  'Enter card number, expiration date & CVV number',
-                  style: TextStyle(
-                      color: const Color(0xff263238).withOpacity(.60),
-                      fontSize: 12),
-                ),
+                // Padding(
+                //     padding: const EdgeInsets.only(left: 10, right: 10),
+                //     child: Align(
+                //       alignment: Alignment.topRight,
+                //       child: InkWell(
+                //         onTap: () {
+                //           Get.to(() => const NewCardScreen());
+                //         },
+                //         child: Container(
+                //             decoration: const BoxDecoration(
+                //                 border: Border(
+                //                     bottom: BorderSide(
+                //                         width: 1, color: AppColors.BROWN))),
+                //             child: const Text(
+                //               '+ New Card',
+                //               style: TextStyle(
+                //                   color: AppColors.BROWN, fontSize: 16),
+                //             )),
+                //       ),
+                //     )),
+                // Padding(
+                //   padding: const EdgeInsets.only(left: 10, right: 10, top: 18),
+                //   child: Row(
+                //     children: [
+                //       Text(
+                //         'Select Credit or Debit Card',
+                //         style: TextStyle(
+                //             color: const Color(
+                //               0xff263238,
+                //             ).withOpacity(.5),
+                //             fontSize: 13),
+                //       ),
+                //       const Spacer(),
+                //       SvgPicture.asset(AppAssets.ARROW_DOWN_ICON),
+                //     ],
+                //   ),
+                // ),
+                // const SizedBox(
+                //   height: 10,
+                // ),
+                // Container(
+                //   width: double.infinity,
+                //   //height: 112,
+                //   decoration: BoxDecoration(
+                //       borderRadius: BorderRadius.circular(6),
+                //       border: Border.all(
+                //           color: const Color(0xff263238).withOpacity(.12))),
+                //   child: Padding(
+                //       padding: const EdgeInsets.only(
+                //           top: 9, left: 8, bottom: 9, right: 8),
+                //       child: Row(
+                //         children: [
+                //           SvgPicture.asset(AppAssets.CARD_ICON),
+                //           const Spacer(),
+                //           // const SizedBox(
+                //           //   width: 18,
+                //           // ),
+                //           const Text(
+                //             '1234  5678  9012  8765',
+                //             style:
+                //                 TextStyle(color: AppColors.BLACK, fontSize: 16),
+                //           ),
+                //           // SizedBox(
+                //           //   width: 8,
+                //           // ),
+                //           const Spacer(),
+                //           Container(
+                //             decoration: BoxDecoration(
+                //                 borderRadius: BorderRadius.circular(3),
+                //                 border:
+                //                     Border.all(color: const Color(0xffDDDDDD))),
+                //             child: const Padding(
+                //               padding: EdgeInsets.only(
+                //                   left: 13, right: 12, top: 4, bottom: 4),
+                //               child: Text('CVC'),
+                //             ),
+                //           )
+                //         ],
+                //       )),
+                // ),
+                // const SizedBox(
+                //   height: 10,
+                // ),
+                // Text(
+                //   'Enter card number, expiration date & CVV number',
+                //   style: TextStyle(
+                //       color: const Color(0xff263238).withOpacity(.60),
+                //       fontSize: 12),
+                // ),
                 const SizedBox(height: 61),
                 const Text(
                   'Shipping',

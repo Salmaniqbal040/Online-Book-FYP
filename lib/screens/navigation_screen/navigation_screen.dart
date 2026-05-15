@@ -19,21 +19,22 @@ class NavigationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       key: _controller.scaffoldkey,
       //drawer: const CustomDrawer(),
       body: Obx(
         () => SafeArea(
           child: ColoredBox(
             color: _controller.selectedIndex.value == 3
-                ? AppColors.BROWN
-                : AppColors.WHITE,
+                ? AppColors.DEEP_BLUE
+                : AppColors.BACKGROUNDCOLOR,
             child: Column(
               children: [
                 // const SizedBox(height: 16),
                 Padding(
                   padding: EdgeInsets.only(left: 20, right: 20, top: 16),
                   child: Row(
+
                     children: [
                       GestureDetector(
                           behavior: HitTestBehavior.opaque,
@@ -57,7 +58,7 @@ class NavigationScreen extends StatelessWidget {
                                     Get.to(() => DrawerScreen());
                                   },
                                   child: SvgPicture.asset(
-                                    AppAssets.MENU_ICON,
+                                    AppAssets.HOMETAB,
                                     fit: BoxFit.scaleDown,
                                     height: 24,
                                     width: 24,
@@ -71,7 +72,7 @@ class NavigationScreen extends StatelessWidget {
                             ? const Text(
                                 'Home',
                                 style: TextStyle(
-                                    color: AppColors.BROWN,
+                                    color: AppColors.NEWOFF,
                                     fontSize: 24,
                                     fontFamily: AppFonts.INTER_Medium),
                               )
@@ -82,7 +83,7 @@ class NavigationScreen extends StatelessWidget {
                             ? const Text(
                                 'Cart',
                                 style: TextStyle(
-                                    color: AppColors.BROWN,
+                                    color: AppColors.NEWOFF,
                                     fontSize: 24,
                                     fontFamily: AppFonts.INTER_Medium),
                               )
@@ -93,7 +94,7 @@ class NavigationScreen extends StatelessWidget {
                             ? const Text(
                                 'Favourite',
                                 style: TextStyle(
-                                    color: AppColors.BROWN,
+                                    color: AppColors.NEWOFF,
                                     fontSize: 24,
                                     fontFamily: AppFonts.INTER_Medium),
                               )
@@ -104,7 +105,7 @@ class NavigationScreen extends StatelessWidget {
                             ? const Text(
                                 'Profile',
                                 style: TextStyle(
-                                    color: AppColors.WHITE,
+                                    color: AppColors.NEWOFF,
                                     fontSize: 24,
                                     fontFamily: AppFonts.INTER_Medium),
                               )
@@ -115,55 +116,54 @@ class NavigationScreen extends StatelessWidget {
                       //SvgPicture.asset(AppAssets.SEARCH_ICON),
 
 
-                      Row(
-                        children: [
-                          Obx(
-                            () => _controller.selectedIndex.value == 2
-                                ? Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      InkWell(
-                                          onTap: () {},
-                                          child: const Text(
-                                            'Edit',
-                                            style: TextStyle(
-                                                color: AppColors.BROWN,
-                                                fontSize: 14,
-                                                fontFamily:
-                                                    AppFonts.INTER_REGULAR),
-                                          )),
-                                      const SizedBox(width: 16),
-                                    ],
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Obx(
-                            () => _controller.selectedIndex.value == 3
-                                ? Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      InkWell(
-                                          onTap: () {
-                                            Get.to(() => EditProfileScreen());
-                                          },
-                                          child: const Text(
-                                            'Edit',
-                                            style: TextStyle(
-                                                color: AppColors.WHITE,
-                                                fontSize: 14,
-                                                fontFamily:
-                                                    AppFonts.INTER_REGULAR),
-                                          )),
-                                      const SizedBox(width: 16),
-                                    ],
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
+                      // Row(
+                      //   children: [
+                      //     Obx(
+                      //       () => _controller.selectedIndex.value == 2
+                      //           ? Column(
+                      //               mainAxisAlignment: MainAxisAlignment.center,
+                      //               children: [
+                      //                 InkWell(
+                      //                     onTap: () {},
+                      //                     child: const Text(
+                      //                       'Edit',
+                      //                       style: TextStyle(
+                      //                           color: AppColors.BROWN,
+                      //                           fontSize: 14,
+                      //                           fontFamily:
+                      //                               AppFonts.INTER_REGULAR),
+                      //                     )),
+                      //                 const SizedBox(width: 16),
+                      //               ],
+                      //             )
+                      //           : const SizedBox.shrink(),
+                      //     ),
+                      //   ],
+                      // ),
+                      Expanded(
+                        child: Obx(
+                          () => _controller.selectedIndex.value == 3
+                              ? Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    InkWell(
+                                        onTap: () {
+                                          Get.to(() => EditProfileScreen());
+                                        },
+                                        child: const Text(
+                                          'Edit',
+                                          style: TextStyle(
+                                              color: AppColors.WHITE,
+                                              fontSize: 14,
+                                              fontFamily:
+                                                  AppFonts.INTER_REGULAR),
+                                        )),
+                                    const SizedBox(width: 16),
+                                  ],
+                                )
+                              : const SizedBox.shrink(),
+                        ),
                       ),
                     ],
                   ),
@@ -183,9 +183,8 @@ class NavigationScreen extends StatelessWidget {
                   height: 83,
                   padding: const EdgeInsets.only(left: 20, right: 20),
                   decoration: const BoxDecoration(
-                      color: AppColors.WHITE,
-                      border: Border(
-                          top: BorderSide(width: 1, color: Color(0xff979797)))),
+                      color: AppColors.DEEP_BLUE,
+                      ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -198,8 +197,8 @@ class NavigationScreen extends StatelessWidget {
                             children: [
                               SvgPicture.asset(
                                 _controller.selectedIndex.value == 0
-                                    ? AppAssets.SELECTED_HOME_ICON
-                                    : AppAssets.UNSELECTED_HOME_ICON,
+                                    ? AppAssets.HOME_SELECTED
+                                    : AppAssets.HOME_UNSELECTED,
                                 fit: BoxFit.scaleDown,
                               ),
                               const SizedBox(
@@ -209,8 +208,8 @@ class NavigationScreen extends StatelessWidget {
                                 'Home',
                                 style: TextStyle(
                                     color: _controller.selectedIndex.value == 0
-                                        ? AppColors.BROWN
-                                        : AppColors.LIGHT_GREY,
+                                        ? AppColors.NEWOFF
+                                        : AppColors.LIGHT_GREY_N,
                                     fontSize: 10,
                                     fontFamily: AppFonts.INTER_REGULAR),
                               )
@@ -227,8 +226,8 @@ class NavigationScreen extends StatelessWidget {
                             children: [
                               SvgPicture.asset(
                                 _controller.selectedIndex.value == 1
-                                    ? AppAssets.SELECTED_CHART_ICON
-                                    : AppAssets.UNSELECTED_CHART_ICON,
+                                    ? AppAssets.CART_SELECTED
+                                    : AppAssets.CART_UNSELECTED,
                                 fit: BoxFit.scaleDown,
                               ),
                               const SizedBox(
@@ -238,8 +237,8 @@ class NavigationScreen extends StatelessWidget {
                                 'Cart',
                                 style: TextStyle(
                                     color: _controller.selectedIndex.value == 1
-                                        ? AppColors.BROWN
-                                        : AppColors.LIGHT_GREY,
+                                        ? AppColors.NEWOFF
+                                        : AppColors.LIGHT_GREY_N,
                                     fontSize: 10,
                                     fontFamily: AppFonts.INTER_REGULAR),
                               )
@@ -256,8 +255,8 @@ class NavigationScreen extends StatelessWidget {
                             children: [
                               SvgPicture.asset(
                                 _controller.selectedIndex.value == 2
-                                    ? AppAssets.SELECTED_HEART_ICON
-                                    : AppAssets.UNSELECTED_HEART_ICON,
+                                    ? AppAssets.FAV_SELECTED
+                                    : AppAssets.FAV_UNSELECTED,
                                 fit: BoxFit.scaleDown,
                               ),
                               const SizedBox(
@@ -267,8 +266,8 @@ class NavigationScreen extends StatelessWidget {
                                 'Favourite',
                                 style: TextStyle(
                                     color: _controller.selectedIndex.value == 2
-                                        ? AppColors.BROWN
-                                        : AppColors.LIGHT_GREY,
+                                        ? AppColors.NEWOFF
+                                        : AppColors.LIGHT_GREY_N,
                                     fontSize: 10,
                                     fontFamily: AppFonts.INTER_REGULAR),
                               )
@@ -285,8 +284,8 @@ class NavigationScreen extends StatelessWidget {
                             children: [
                               SvgPicture.asset(
                                 _controller.selectedIndex.value == 3
-                                    ? AppAssets.SELECTED_PROFILE_ICON
-                                    : AppAssets.UNSELECTED_PROFILE_ICON,
+                                    ? AppAssets.PRO_SELECTED
+                                    : AppAssets.PRO_UNSELECTED,
                                 fit: BoxFit.scaleDown,
                               ),
                               const SizedBox(
@@ -296,8 +295,8 @@ class NavigationScreen extends StatelessWidget {
                                 'Profile',
                                 style: TextStyle(
                                     color: _controller.selectedIndex.value == 3
-                                        ? AppColors.BROWN
-                                        : AppColors.LIGHT_GREY,
+                                        ? AppColors.NEWOFF
+                                        : AppColors.LIGHT_GREY_N,
                                     fontSize: 10,
                                     fontFamily: AppFonts.INTER_REGULAR),
                               )
@@ -314,6 +313,6 @@ class NavigationScreen extends StatelessWidget {
         ),
       ),
     );
-    ;
+
   }
 }

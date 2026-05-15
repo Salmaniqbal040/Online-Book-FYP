@@ -6,4 +6,5 @@ class NavigationScreenController extends GetxController {
   Rx<int> selectedIndex = Rx(0);
 
 
+
 }

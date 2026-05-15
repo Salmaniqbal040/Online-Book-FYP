@@ -13,6 +13,7 @@ class AiSuggestionBooks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 23, right: 23, top: 20),

@@ -12,7 +12,7 @@ class AiSearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final _controller = Get.put(AiSearchScreenController());
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: Column(

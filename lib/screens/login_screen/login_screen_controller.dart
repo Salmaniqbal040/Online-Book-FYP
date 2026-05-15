@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:online_book_shop_fyp/admin_flow_screens/admin_navigation_screen/admin_navigation_screen.dart';
+import 'package:online_book_shop_fyp/network_sevices/stripe_services.dart';
 import 'package:online_book_shop_fyp/screens/navigation_screen/navigation_screen.dart';
 
 import '../../auth_controller.dart';
@@ -45,9 +46,10 @@ class LoginScreenController extends GetxController{
           message: 'PASSWORD_REQUIRED');
       return;
     }
+
     try {
       print('>>>>>>>>>>>>>>LOGIN START');
-     // _baseController.showProgress();
+      //_baseController.showProgress();
 
       UserCredential credential =
       await FirebaseAuth.instance.signInWithEmailAndPassword(

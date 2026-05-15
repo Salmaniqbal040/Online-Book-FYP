@@ -8,7 +8,7 @@ class SelectAreaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 23, right: 23),
         child: SingleChildScrollView(

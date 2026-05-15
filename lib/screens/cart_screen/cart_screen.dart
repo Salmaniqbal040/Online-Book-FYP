@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:online_book_shop_fyp/screens/check_out_screens/shipping_screen/shipping_screen.dart';
 import 'package:online_book_shop_fyp/widgets/customBigButton.dart';
 
+import '../../network_sevices/stripe_services.dart';
 import '../../utils/constants.dart';
 import '../../widgets/custom_Single_child.dart';
 import 'cart_screen_controller.dart';
@@ -15,13 +16,14 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final _controller = Get.put(CartScreenController());
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20, top: 25),
         child: Column(
           children: [
             Expanded(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   const SizedBox(height: 20),
                   GetBuilder<CartScreenController>(
@@ -32,10 +34,10 @@ class CartScreen extends StatelessWidget {
                       if (controller.books.isEmpty) {
                         return Center(
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.start,
 
                             children: [
-                              SvgPicture.asset(AppAssets.CART_BIG_ICON),
+                              Center(child: SvgPicture.asset(AppAssets.CART_BIG_ICON)),
                             ],
                           ),
                         );
@@ -52,18 +54,25 @@ class CartScreen extends StatelessWidget {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                book.image == null && book.image!.isEmpty
+                                (book.image ?? '').isEmpty
                                     ? Image.asset(
                                         AppAssets.BOOK_IMAGE,
-                                  fit: BoxFit.cover,
-                                        height: 100,
-
-                                      )
-                                    : Image.network(
-                                        book.image ?? '',
-                                        height: 100,
                                         fit: BoxFit.cover,
-                                      ),
+                                        height: 100,
+                                      )
+                                    : SizedBox(
+                                  height: 100,
+                                      width: 70,
+                                      child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(4),
+                                          child: Image.network(
+                                            book.image ?? '',
+                                            height: 100,
+
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                    ),
                                 const SizedBox(width: 20),
                                 Expanded(
                                   child: Column(
@@ -71,14 +80,15 @@ class CartScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-
                                         book.name ?? 'No Title',
                                         style: const TextStyle(
-                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.CREAM,
+                                          fontFamily: AppFonts.INTER_Medium,
+                                          fontSize: 16,
                                         ),
                                       ),
 
-                                  const SizedBox(height: 12),
+                                      const SizedBox(height: 12),
 
                                       Row(
                                         mainAxisAlignment:
@@ -87,11 +97,11 @@ class CartScreen extends StatelessWidget {
                                           /// Quantity Controller
                                           Container(
                                             padding: const EdgeInsets.all(4),
-                                           // height: 30,
+                                            // height: 30,
                                             width: 100,
                                             decoration: BoxDecoration(
                                               border: Border.all(
-                                                color: const Color(0xffDADADA),
+                                                color: AppColors.DEEP_BLUE,
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(6),
@@ -103,18 +113,26 @@ class CartScreen extends StatelessWidget {
                                                 GestureDetector(
                                                   onTap: () => controller
                                                       .decrement(index),
-                                                  child: Icon(Icons.remove,color: AppColors.BLACK,size: 16,),
+                                                  child: Icon(
+                                                    Icons.remove,
+                                                    color: Color(0xffB6C2C9),
+                                                    size: 16,
+                                                  ),
                                                 ),
                                                 Text(
                                                   cart.quantity.toString(),
                                                   style: const TextStyle(
-                                                    color: AppColors.BROWN,
+                                                    color: AppColors.CREAM,
                                                   ),
                                                 ),
                                                 GestureDetector(
                                                   onTap: () => controller
                                                       .increment(index),
-                                                  child:Icon(Icons.add_rounded,color: AppColors.BLACK,size: 16,),
+                                                  child: Icon(
+                                                    Icons.add_rounded,
+                                                    color: Color(0xffB6C2C9),
+                                                    size: 16,
+                                                  ),
                                                 ),
                                               ],
                                             ),
@@ -123,7 +141,15 @@ class CartScreen extends StatelessWidget {
                                           /// Price & Delete
                                           Row(
                                             children: [
-                                              Text('\$${book.price}'),
+                                              Text(
+                                                '\$${book.price}',
+                                                style: TextStyle(
+                                                  color: AppColors.NEWOFF,
+                                                  fontSize: 12,
+                                                  fontFamily:
+                                                      AppFonts.INTER_Medium,
+                                                ),
+                                              ),
                                               const SizedBox(width: 15),
                                               GestureDetector(
                                                 onTap: () {
@@ -164,12 +190,20 @@ class CartScreen extends StatelessWidget {
                 ],
               ),
             ),
-            InkWell(
-              onTap: () {
-                Get.to(() => ShippingScreen());
-              },
-              child: CustomBigButton(text: 'Checkout'),
-            ),
+
+            if (_controller.books.isNotEmpty)
+              CustomBigButton(
+                text: 'Checkout',
+                onTap: () async {
+
+                  print('object>>>>>>>>>>>${_controller.books.length}');
+                 final ids = _controller.cartItems.map((e) => e.bookId!).toList();
+                  print('object>>>>>>>>>>>${ids}');
+                  Get.to(()=> ShippingScreen(ids: ids,));
+
+
+                } ,
+              ),
             const SizedBox(height: 25),
           ],
         ),

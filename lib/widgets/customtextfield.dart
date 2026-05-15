@@ -36,29 +36,27 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     return TextFormField(
       maxLines: widget.line??1,
-      cursorColor: AppColors.BLACK,
+      cursorColor: AppColors.NEWOFF,
       style: TextStyle(
-        color: AppColors.BLACK,
-        fontSize: 17,
-        fontFamily: AppFonts.INTER_REGULAR,
-      ),
+          color: AppColors.NEWOFF,
+          fontSize: 17,
+          fontFamily: AppFonts.INTER_REGULAR),
       controller: widget.controller,
       obscureText: widget.isPassword ? _isPasswordHidden : false,
       decoration: InputDecoration(
         hintText: widget.hintText,
         hintStyle: TextStyle(
-          color: AppColors.BLACK.withOpacity(.50),
-          fontSize: 17,
-          fontFamily: AppFonts.INTER_REGULAR,
-        ),
-        prefixIcon: widget.svgPicture,
+            color: AppColors.LIGHT_GREY_N,
+            fontSize: 17,
+            fontFamily: AppFonts.INTER_REGULAR),
+        // prefixIcon: widget.svgPicture,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(color: AppColors.GREY, width: 1),
+          borderSide: BorderSide(color: AppColors.NEWOFF, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(color: AppColors.GREY, width: 1),
+          borderSide: BorderSide(color: AppColors.NEWOFF, width: 1),
         ),
 
         suffixIcon: widget.isPassword

@@ -11,6 +11,7 @@ class CartScreenController extends GetxController {
 
   List<CartItemModel> cartItems = [];
   List<BookModel> books = [];
+  List<String> ids = [];
 
   final String userId = FirebaseAuth.instance.currentUser!.uid;
 
@@ -45,7 +46,7 @@ class CartScreenController extends GetxController {
   Future<void> fetchBooks() async {
     books.clear();
 
-    final ids = cartItems.map((e) => e.bookId).toList();
+     ids = cartItems.map((e) => e.bookId!).toList();
 
     if (ids.isEmpty) return;
 
@@ -57,6 +58,8 @@ class CartScreenController extends GetxController {
     books = snapshot.docs
         .map((doc) => BookModel.fromJson(doc.data()))
         .toList();
+
+    update();
   }
 
   /// ➕ Increase quantity
@@ -80,6 +83,7 @@ class CartScreenController extends GetxController {
           .collection(CartItemModel.tableName)
           .doc(cartItems[index].id)
           .update({'quantity': cartItems[index].quantity});
+      print('deeeeeeee>>>>>>>>>>>>>>>${cartItems[index].quantity}');
 
       update();
     }

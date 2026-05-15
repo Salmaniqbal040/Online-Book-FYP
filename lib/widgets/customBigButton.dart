@@ -16,12 +16,12 @@ class CustomBigButton extends StatelessWidget {
         width: double.infinity,
         height: 50,
         decoration: BoxDecoration(
-            color: AppColors.BROWN, borderRadius: BorderRadius.circular(4)),
+            color: AppColors.NEWOFF, borderRadius: BorderRadius.circular(4)),
         child: Center(
           child: Text(
             text,
             style: TextStyle(
-                color: AppColors.WHITE,
+                color: AppColors.BUTTON_TEXT,
                 fontFamily: AppFonts.INTER_REGULAR,
                 fontSize: 17),
           ),

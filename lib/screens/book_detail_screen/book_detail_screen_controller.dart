@@ -10,9 +10,9 @@ import '../../utils/base_controller.dart';
 import '../../utils/constants.dart';
 import '../cart_screen/cart_screen.dart';
 import '../cart_screen/cart_screen_controller.dart';
+import '../favourite_screen/favourite_screen_controller.dart';
 
 class BookDetailScreenController extends GetxController {
-
   int count = 1;
 
   void increment() {
@@ -32,9 +32,33 @@ class BookDetailScreenController extends GetxController {
   BookDetailScreenController({required this.bookId});
 
   RxBool isTapped = false.obs;
+  String userId = FirebaseAuth.instance.currentUser!.uid;
 
-  void onToggle() {
-    isTapped(!isTapped.value);
+  // void onToggle() {
+  //   isTapped(!isTapped.value);
+  // }
+  Future<void> toggleLike() async {
+    try {
+      bool newValue = !isTapped.value;
+      isTapped.value = newValue; // UI update instantly
+
+      await FirebaseFirestore.instance
+          .collection(BookModel.tableName)
+          .doc(bookId)
+          .update({
+            'likedBy': newValue
+                ? FieldValue.arrayUnion([userId])
+                : FieldValue.arrayRemove([userId]),
+          });
+      final favController = Get.find<FavouriteScreenController>();
+
+      favController.update();
+      update();
+      print('liked>>>>>$userId');
+      update();
+    } catch (e) {
+      debugPrint(e.toString());
+    }
   }
 
   bool isLoading = true;
@@ -61,6 +85,7 @@ class BookDetailScreenController extends GetxController {
 
       if (snapshot.exists) {
         book = BookModel.fromJson(snapshot.data() as Map<String, dynamic>);
+        isTapped.value = book?.likedBy?.contains(userId) ?? false;
       }
       print('>>>>>>>>>>>>>>>>>>${book!.name}');
       print('>>>>>>>>>>>>>>>>>>${book!.id}');
@@ -74,9 +99,7 @@ class BookDetailScreenController extends GetxController {
     }
   }
 
-
   Future<void> addToCart() async {
-
     String userID = FirebaseAuth.instance.currentUser!.uid;
     try {
       _baseController.showProgress();
@@ -93,16 +116,18 @@ class BookDetailScreenController extends GetxController {
         await FirebaseFirestore.instance
             .collection(CartItemModel.tableName)
             .doc(docId)
-            .update({
-          'quantity': FieldValue.increment(count),
-        });
+            .update({'quantity': FieldValue.increment(count)});
       } else {
         // ➕ New cart item
         final cartItemModel = CartItemModel()
           ..id = GenerateID().generateFirestoreId()
           ..userId = userID
           ..bookId = bookId
-          ..quantity = count;
+          ..name = book?.name
+          ..image = book?.image
+          ..price = book?.price;
+
+
 
         await FirebaseFirestore.instance
             .collection(CartItemModel.tableName)

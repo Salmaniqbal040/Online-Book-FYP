@@ -16,24 +16,14 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 27),
 
-              // ),
-              const Text(
-                'Shop By',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontFamily: AppFonts.INTER_Medium,
-                  color: Color(0xff333333),
-                ),
-              ),
               const SizedBox(height: 21),
               GetBuilder<HomeScreenController>(
                 init: HomeScreenController(),
@@ -64,7 +54,7 @@ class HomeScreen extends StatelessWidget {
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
-                              color: AppColors.WHITE,
+                              color: AppColors.DEEP_BLUE,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(12),
@@ -89,7 +79,7 @@ class HomeScreen extends StatelessWidget {
                                   Text(
                                     category.name ?? '',
                                     style: const TextStyle(
-                                      color: AppColors.BLACK,
+                                      color: AppColors.CREAM,
                                       fontSize: 14,
                                       fontFamily: AppFonts.INTER_REGULAR,
                                     ),
@@ -242,7 +232,7 @@ class HomeScreen extends StatelessWidget {
                         width: 200,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(14),
-                          color: AppColors.WHITE,
+                          color: AppColors.DEEP_BLUE,
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(12),
@@ -256,7 +246,7 @@ class HomeScreen extends StatelessWidget {
                                 'AI \nRecommendation',
 
                                 style: TextStyle(
-                                  color: AppColors.BLACK,
+                                  color: AppColors.CREAM,
                                   fontSize: 14,
                                   fontFamily: AppFonts.INTER_REGULAR,
                                 ),

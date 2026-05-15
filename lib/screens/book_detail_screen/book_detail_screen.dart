@@ -17,7 +17,7 @@ class BookDetailScreen extends StatelessWidget {
     final auth = Get.find<AuthController>();
     final _controller = Get.put(BookDetailScreenController(bookId: bookId));
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -61,8 +61,8 @@ class BookDetailScreen extends StatelessWidget {
                                         ? const SizedBox.shrink()
                                         : Obx(
                                             () => InkWell(
-                                              onTap: () {
-                                                _controller.onToggle();
+                                              onTap: () async {
+                                                await _controller.toggleLike();
                                               },
                                               child: _controller.isTapped.value
                                                   ? SvgPicture.asset(

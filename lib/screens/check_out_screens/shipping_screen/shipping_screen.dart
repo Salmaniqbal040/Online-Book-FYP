@@ -2,499 +2,523 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:online_book_shop_fyp/models/book_model.dart';
+import 'package:online_book_shop_fyp/screens/check_out_screens/shipping_screen/shipping_screen_controller.dart';
 import 'package:online_book_shop_fyp/utils/constants.dart';
+import 'package:online_book_shop_fyp/widgets/book_details.dart';
 import 'package:online_book_shop_fyp/widgets/customBigButton.dart';
 
+import '../../../network_sevices/stripe_services.dart' show StripeService;
 import '../add_address_screen/add_address_screen.dart';
 import '../address_screen/address_screen.dart';
+import '../order_place_screen/order_place_screen.dart';
 import '../payment_screen/payment_screen.dart';
 
 class ShippingScreen extends StatelessWidget {
-  ShippingScreen({super.key});
+  ShippingScreen({super.key, required this.ids});
 
   Rx<bool> isTapped = Rx(false);
+  final List<String> ids;
 
   @override
   Widget build(BuildContext context) {
+    final ShippingScreenController _controller = Get.put(
+      ShippingScreenController(ids: ids),
+    );
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 23, right: 23),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(
-                  height: 28,
-                ),
-                Row(
-                  children: [
-                    InkWell(
-                        onTap: () {
-                          Get.back();
-                        },
-                        child: const Icon(Icons.arrow_back_ios)),
-                    const SizedBox(
-                      width: 12,
+          padding: const EdgeInsets.only(left: 23, right: 23, bottom: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 28),
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      color: AppColors.DEEP_BLUE,
                     ),
-                    const Text(
-                      'Checkout',
-                      style: TextStyle(
-                          color: AppColors.BROWN,
-                          fontSize: 24,
-                          fontFamily: AppFonts.INTER_Medium),
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  height: 33,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 42, right: 42),
-                  child: Row(
-                    children: [
-                      Container(
-                        // height: 24,
-                        // width: 24,
-                        decoration: const BoxDecoration(
-                            color: AppColors.BROWN, shape: BoxShape.circle),
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Text(
-                            '1',
-                            style: TextStyle(
-                                color: AppColors.WHITE,
-                                fontSize: 14,
-                                fontFamily: AppFonts.INTER_Medium),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: Container(
-                          height: 1,
-                          // width: double.infinity,
-                          color: const Color(0xff263238).withOpacity(.16),
-                        ),
-                      ),
-                      Container(
-                        // height: 24,
-                        // width: 24,
-                        decoration: const BoxDecoration(
-                            color: Color(0xffDADADA), shape: BoxShape.circle),
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Text(
-                            '2',
-                            style: TextStyle(
-                                color: AppColors.WHITE,
-                                fontSize: 14,
-                                fontFamily: AppFonts.INTER_Medium),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: Container(
-                          height: 1,
-                          // width: double.infinity,
-                          color: const Color(0xff263238).withOpacity(.16),
-                        ),
-                      ),
-                      Container(
-                        // height: 24,
-                        // width: 24,
-                        decoration: const BoxDecoration(
-                            color: Color(0xffDADADA), shape: BoxShape.circle),
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Text(
-                            '3',
-                            style: TextStyle(
-                                color: AppColors.WHITE,
-                                fontSize: 14,
-                                fontFamily: AppFonts.INTER_Medium),
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 26, top: 8, right: 30),
-                  child: Row(
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Checkout',
+                    style: TextStyle(
+                      color: AppColors.NEWOFF,
+                      fontSize: 24,
+                      fontFamily: AppFonts.INTER_Medium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      GestureDetector(
+                        onTap: () {
+                          isTapped.value = !isTapped.value;
+                        },
+                        child: Obx(() {
+                          final isSelected = isTapped.value;
+                          return Container(
+                            color: AppColors.DEEP_BLUE,
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                left: 16,
+                                right: 13,
+                                top: 13,
+                                bottom: 16,
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        isSelected
+                                            ? 'Less cart details'
+                                            : 'Show cart details',
+                                        style: const TextStyle(
+                                          color: AppColors.CREAM,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      // const Spacer(),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            '\$${_controller.total.toString()}',
+                                            style: TextStyle(
+                                              color: AppColors.CREAM,
+                                              fontSize: 16,
+                                              fontFamily:
+                                                  AppFonts.INTER_REGULAR,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 5),
+                                          isSelected
+                                              ? SvgPicture.asset(
+                                                  AppAssets.UPPER_ARROW,
+                                                  color: AppColors.NEWOFF,
+                                                )
+                                              : SvgPicture.asset(
+                                                  AppAssets.ARROW_DOWN_ICON,
+                                                  color: AppColors.NEWOFF,
+                                                ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  isSelected
+                                      ? ListView.builder(
+                                          shrinkWrap: true,
+                                          itemCount: _controller.books.length,
+                                          itemBuilder: (context, index) {
+                                            final book =
+                                                _controller.books[index];
+                                            return BookDetails(
+                                              isShow: false,
+                                              name: book.name,
+                                              author: book.author,
+                                              imageUrl: book.image,
+                                              price: book.price.toString(),
+                                            );
+                                          },
+                                        )
+                                      : const SizedBox.shrink(),
+                                ],
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                      const SizedBox(height: 18),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10, right: 10),
+                        child: Row(
+                          children: [
+                            const Text(
+                              'Delivery',
+                              style: TextStyle(
+                                color: AppColors.CREAM,
+                                fontSize: 16,
+                                fontFamily: AppFonts.INTER_Medium,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: 10,
+                          right: 10,
+                          top: 18,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Select Address',
+                              style: TextStyle(
+                                color: AppColors.CREAM,
+                                fontSize: 13,
+                              ),
+                            ),
+                            InkWell(
+                              onTap: () {
+                                (_controller
+                                            .userController
+                                            .user
+                                            ?.address
+                                            ?.isNotEmpty ??
+                                        false)
+                                    ? Get.to(() => const AddressScreen())
+                                    : Get.to(() => const AddAddressScreen());
+                              },
+                              child: SvgPicture.asset(
+                                AppAssets.MORE_ARROW,
+                                color: AppColors.CREAM,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      (_controller.userController.user?.address?.isNotEmpty ??
+                              false)
+                          ? Container(
+                              width: double.infinity,
+
+                              //height: 112,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: AppColors.DEEP_BLUE,
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                  top: 19,
+                                  left: 20,
+                                  bottom: 20,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _controller
+                                              .userController
+                                              .user
+                                              ?.address
+                                              ?.first
+                                              .title ??
+                                          "No Title",
+                                      style: TextStyle(
+                                        color: AppColors.CREAM,
+                                        fontSize: 12,
+                                        fontFamily: AppFonts.INTER_REGULAR,
+                                      ),
+                                    ),
+                                    SizedBox(height: 6),
+                                    Text(
+                                      _controller
+                                              .userController
+                                              .user
+                                              ?.address
+                                              ?.first
+                                              .phoneNumber ??
+                                          "No Phone Number",
+                                      style: TextStyle(
+                                        color: AppColors.NEWOFF,
+                                        fontSize: 14,
+                                        fontFamily: AppFonts.INTER_Medium,
+                                      ),
+                                    ),
+                                    SizedBox(height: 6),
+
+                                    RichText(
+
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                _controller
+                                                    .userController
+                                                    .user
+                                                    ?.address
+                                                    ?.first
+                                                    .block ??
+                                                "No Phone Number",
+                                            style: TextStyle(
+                                              color: AppColors.NEWOFF,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.INTER_Medium,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                                _controller
+                                                    .userController
+                                                    .user
+                                                    ?.address
+                                                    ?.first
+                                                    .streetName ??
+                                                "No Phone Number",
+                                            style: TextStyle(
+                                              color: AppColors.NEWOFF,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.INTER_Medium,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                            _controller
+                                                .userController
+                                                .user
+                                                ?.address
+                                                ?.first
+                                                .houseBuilding ??
+                                                "No Phone Number",
+                                            style: TextStyle(
+                                              color: AppColors.NEWOFF,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.INTER_Medium,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                            _controller
+                                                .userController
+                                                .user
+                                                ?.address
+                                                ?.first
+                                                .floor ??
+                                                "No Phone Number",
+                                            style: TextStyle(
+                                              color: AppColors.NEWOFF,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.INTER_Medium,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : Container(
+                              padding: EdgeInsets.all(10),
+
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: AppColors.DEEP_BLUE,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+
+                              child: Center(
+                                child: Text(
+                                  'Please Add Address',
+                                  style: TextStyle(
+                                    color: AppColors.NEWOFF,
+                                    fontSize: 18,
+                                    fontStyle: FontStyle.italic,
+                                  ),
+                                ),
+                              ),
+                            ),
+                      const SizedBox(height: 10),
                       const Text(
                         'Shipping',
                         style: TextStyle(
-                            color: AppColors.BROWN,
-                            fontSize: 14,
-                            fontFamily: AppFonts.INTER_Medium),
+                          color: AppColors.CREAM,
+                          fontSize: 16,
+                          fontFamily: AppFonts.INTER_Medium,
+                        ),
                       ),
-                      const Spacer(),
-                      Text(
-                        'Payment',
-                        style: TextStyle(
-                            color: const Color(0xff000000).withOpacity(.50),
-                            fontSize: 14,
-                            fontFamily: AppFonts.INTER_Medium),
-                      ),
-                      const Spacer(),
-                      Text(
-                        'Review',
-                        style: TextStyle(
-                            color: const Color(0xff000000).withOpacity(.50),
-                            fontSize: 14,
-                            fontFamily: AppFonts.INTER_Medium),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
-                GestureDetector(
-                  onTap: () {
-                    isTapped.value = !isTapped.value;
-                  },
-                  child: Obx(() {
-                    final isSelected = isTapped.value;
-                    return Container(
-                      color: const Color(0xffF7F9F9),
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            left: 16, right: 13, top: 13, bottom: 16),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  isSelected
-                                      ? 'Less cart details'
-                                      : 'Show cart details',
-                                  style: const TextStyle(
-                                      color: AppColors.BROWN, fontSize: 16),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: double.infinity,
+                        //height: 112,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          color: AppColors.DEEP_BLUE,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 20,
+                            right: 20,
+                            bottom: 29,
+                            top: 10,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Subtotal',
+                                    style: TextStyle(
+                                      color: AppColors.CREAM,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+
+                                  Text(
+                                    '\$${_controller.total.toString()}',
+                                    style: TextStyle(
+                                      color: AppColors.NEWOFF,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                              const Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Shipping Fee',
+                                    style: TextStyle(
+                                      color: AppColors.CREAM,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+
+                                  Text(
+                                    '\$0.00',
+                                    style: TextStyle(
+                                      color: AppColors.NEWOFF,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 15),
+                              Container(
+                                width: double.infinity,
+                                // height: 50,
+                                decoration: BoxDecoration(
+                                  color: AppColors.BACKGROUNDCOLOR,
+                                  borderRadius: BorderRadius.circular(4),
                                 ),
-                                const Spacer(),
-                                const Text(
-                                  '\$2.99',
-                                  style: TextStyle(color: AppColors.BROWN),
-                                ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
-                                isSelected
-                                    ? SvgPicture.asset(AppAssets.UPPER_ARROW)
-                                    : SvgPicture.asset(
-                                        AppAssets.ARROW_DOWN_ICON),
-                              ],
-                            ),
-                            isSelected
-                                ? Column(
+                                child: Padding(
+                                  padding: EdgeInsets.only(
+                                    left: 13,
+                                    right: 14,
+                                    top: 14,
+                                    bottom: 12,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 25),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            SizedBox(
-                                                height: 67,
-                                                child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    child: Image.asset(
-                                                        AppAssets.BOOK_IMAGE,
-                                                        fit:
-                                                            BoxFit.scaleDown))),
-                                            const SizedBox(
-                                              width: 20,
-                                            ),
-                                            const Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                      maxLines: null,
-                                                      'Mount Sinai Expert Guides: Obstetrics And Gynecology, 1st Edition'),
-                                                  SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                  Text(
-                                                    maxLines: 3,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    'by Rhoda Sperling (Editor),',
-                                                    style: TextStyle(
-                                                        color:
-                                                            Color(0xff666666),
-                                                        fontFamily: AppFonts
-                                                            .INTER_REGULAR,
-                                                        fontSize: 13),
-                                                  ),
-                                                  //Spacer(),
-                                                  // SizedBox(height: 10,),
-                                                  Row(
-                                                    children: [
-                                                      Spacer(),
-                                                      Text(
-                                                        ' \$2.99',
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xff333333),
-                                                            fontSize: 12,
-                                                            fontFamily: AppFonts
-                                                                .INTER_REGULAR),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                ],
-                                              ),
-                                            )
-                                          ],
+                                      Text(
+                                        'Total',
+                                        style: TextStyle(
+                                          color: AppColors.CREAM,
+                                          fontFamily: AppFonts.INTER_REGULAR,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+
+                                      Text(
+                                        '\$${_controller.total.toString()}',
+                                        style: TextStyle(
+                                          color: AppColors.NEWOFF,
+                                          fontSize: 16,
                                         ),
                                       ),
                                     ],
-                                  )
-                                : const SizedBox.shrink(),
-                          ],
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-                const SizedBox(
-                  height: 18,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 10),
-                  child: Row(
-                    children: [
-                      const Text(
-                        'Delivery',
-                        style: TextStyle(color: AppColors.BLACK, fontSize: 16),
-                      ),
-                      const Spacer(),
-                      InkWell( onTap: (){
-                        Get.to(()=> const AddAddressScreen() );
-                      },
-                        child: Container(
-                            decoration: const BoxDecoration(
-                                border: Border(
-                                    bottom: BorderSide(
-                                        width: 1, color: AppColors.BROWN))),
-                            child: const Text(
-                              '+ New Address',
-                              style:
-                                  TextStyle(color: AppColors.BROWN, fontSize: 16),
-                            )),
-                      )
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 10, top: 18),
-                  child: Row(
-                    children: [
-                      Text(
-                        'Select Address',
-                        style: TextStyle(
-                            color: const Color(
-                              0xff263238,
-                            ).withOpacity(.5),
-                            fontSize: 13),
-                      ),
-                      const Spacer(),
-                      InkWell(
-                          onTap: () {
-                            Get.to(() => const AddressScreen());
-                          },
-                          child: SvgPicture.asset(AppAssets.ARROW_DOWN_ICON)),
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: double.infinity,
-                  //height: 112,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                          color: const Color(0xff263238).withOpacity(.12))),
-                  child: const Padding(
-                    padding: EdgeInsets.only(top: 19, left: 20, bottom: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Home',
-                          style:
-                              TextStyle(color: AppColors.BROWN, fontSize: 12),
-                        ),
-                        SizedBox(
-                          height: 6,
-                        ),
-                        Text(
-                          '+965 784 4874 4545',
-                          style: TextStyle(color: AppColors.BLACK),
-                        ),
-                        SizedBox(
-                          height: 6,
-                        ),
-                        Text('P.O.Box : 964 - Safat, Shuwaikh,Kuwait City')
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  'Shipping',
-                  style: TextStyle(color: AppColors.BROWN),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: double.infinity,
-                  //height: 112,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                          color: const Color(0xff263238).withOpacity(.12))),
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 20, right: 20, bottom: 29, top: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Row(
-                          children: [
-                            Text(
-                              'Subtotal',
-                              style: TextStyle(
-                                  color: AppColors.BLACK, fontSize: 16),
-                            ),
-                            Spacer(),
-                            Text(
-                              '\$2.99',
-                              style: TextStyle(
-                                  color: AppColors.BROWN, fontSize: 16),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        const Row(
-                          children: [
-                            Text(
-                              'Shipping Fee',
-                              style: TextStyle(
-                                  color: AppColors.BLACK, fontSize: 16),
-                            ),
-                            Spacer(),
-                            Text(
-                              '\$0.00',
-                              style: TextStyle(
-                                  color: AppColors.BROWN, fontSize: 16),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        DottedBorder(
-                            // borderType: BorderType.RRect,
-                            // radius: const Radius.circular(7),
-                            // dashPattern: [7, 4],
-                            // color: const Color(0xffD6D3D3),
-                            // strokeWidth: 2,
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                  left: 10, right: 8, top: 9, bottom: 8),
-                              child: Row(
-                                children: [
-                                  const Text(
-                                    'Promocode',
-                                    style: TextStyle(
-                                        color: AppColors.BLACK, fontSize: 16),
                                   ),
-                                  const Spacer(),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        color: AppColors.BROWN,
-                                        borderRadius: BorderRadius.circular(6)),
-                                    child: const Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 14,
-                                          right: 13,
-                                          top: 6,
-                                          bottom: 5),
-                                      child: Text(
-                                        'Apply',
-                                        style: TextStyle(
-                                            color: AppColors.WHITE,
-                                            fontSize: 14),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Container(
-                          width: double.infinity,
-                          // height: 50,
-                          decoration: BoxDecoration(
-                              color: const Color(0xffFFEAEB),
-                              borderRadius: BorderRadius.circular(4)),
-                          child: const Padding(
-                            padding: EdgeInsets.only(
-                                left: 13, right: 14, top: 14, bottom: 12),
-                            child: Row(
-                              children: [
-                                Text(
-                                  'Total',
-                                  style: TextStyle(
-                                      color: AppColors.BLACK,
-                                      fontFamily: AppFonts.INTER_REGULAR,
-                                      fontSize: 16),
                                 ),
-                                Spacer(),
-                                Text(
-                                  '\$2.99',
-                                  style: TextStyle(
-                                      color: AppColors.BROWN, fontSize: 16),
-                                )
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        )
-                      ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () async {
+                  if ((_controller.userController.user?.address?.isNotEmpty ??
+                      false)) {
+                    String? paymentId = await StripeService.chargeAmount(
+                      _controller.total,
+                    );
+
+                    if (paymentId != null) {
+                      // ✅ Payment successful
+                      print("Payment ID: $paymentId");
+
+                      Get.to(() => const OrderPlaceScreen());
+                    } else {
+                      // ❌ Payment failed or cancelled
+                      Get.snackbar(
+                        "Payment Failed",
+                        "Transaction was not completed",
+                      );
+                    }
+                  }
+                },
+                child: Container(
+                  width: double.infinity,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color:
+                        (_controller.userController.user?.address?.isNotEmpty ??
+                            false)
+                        ? AppColors.NEWOFF
+                        : AppColors.LIGHT_GREY_N.withOpacity(.40),
+
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+
+                  child: Center(
+                    child: Text(
+                      'Pay',
+                      style: TextStyle(
+                        color: AppColors.BUTTON_TEXT,
+                        fontFamily: AppFonts.INTER_REGULAR,
+                        fontSize: 17,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
-                InkWell(
-                    onTap: () {
-                      Get.to(() => PaymentScreen());
-                    },
-                    child: CustomBigButton(text: 'Pay'))
-              ],
-            ),
+              ),
+
+              // CustomBigButton(text: 'Pay', onTap: () async {
+              //     String? paymentId = await StripeService.chargeAmount(_controller.total);
+              //
+              //     if (paymentId != null) {
+              //       // ✅ Payment successful
+              //       print("Payment ID: $paymentId");
+              //
+              //       Get.to(() => const OrderPlaceScreen());
+              //     } else {
+              //       // ❌ Payment failed or cancelled
+              //       Get.snackbar(
+              //         "Payment Failed",
+              //         "Transaction was not completed",
+              //       );
+              //     }
+              //   }, ),
+            ],
           ),
         ),
       ),
