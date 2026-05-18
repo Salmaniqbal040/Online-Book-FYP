@@ -28,13 +28,13 @@ class AiSuggestionBooks extends StatelessWidget {
                       onTap: () {
                         Get.back();
                       },
-                      child: const Icon(Icons.arrow_back_ios),
+                      child: const Icon(Icons.arrow_back_ios,color: AppColors.DEEP_BLUE,),
                     ),
 
                     Text(
                       'Recommended Books',
                       style: TextStyle(
-                        color: AppColors.BROWN,
+                        color: AppColors.NEWOFF,
                         fontSize: 24,
                         fontFamily: AppFonts.INTER_Medium,
                       ),
@@ -55,13 +55,18 @@ class AiSuggestionBooks extends StatelessWidget {
                 books.isEmpty
                     ? Center(
                         child: Material(
+                          color: AppColors.DEEP_BLUE,
                           elevation: 3,
                           borderRadius: BorderRadius.circular(16),
                           child: Container(
-                            margin: EdgeInsets.only(top: 20),
+
                             width: double.infinity,
                             height: 100,
 
+                            decoration: BoxDecoration(
+                              color: AppColors.DEEP_BLUE,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             child: Center(
                               child: Text(
                                 'No Books Suggestions Found',

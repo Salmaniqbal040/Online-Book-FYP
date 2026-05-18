@@ -5,7 +5,7 @@ class OrderModel {
 
   String? id;
   String? userId;
-
+  String? referenceNumber;
   List<OrderItemModel> items;
 
   double totalAmount;
@@ -16,6 +16,7 @@ class OrderModel {
     this.id,
     this.userId,
     required this.items,
+    this.referenceNumber,
     required this.totalAmount,
     this.status = 'pending',
     this.createdAt,
@@ -25,6 +26,7 @@ class OrderModel {
     return {
       'id': id,
       'userId': userId,
+      'referenceNumber': referenceNumber,
       'items': items.map((e) => e.toJson()).toList(),
       'totalAmount': totalAmount,
       'status': status,
@@ -33,17 +35,17 @@ class OrderModel {
   }
 
   OrderModel.fromJson(Map<String, dynamic> json)
-      : items = (json['items'] as List)
-      .map((e) => OrderItemModel.fromJson(e))
-      .toList(),
-        totalAmount = (json['totalAmount'] ?? 0).toDouble(),
-        status = json['status'] ?? 'pending' {
+    : items = (json['items'] as List)
+          .map((e) => OrderItemModel.fromJson(e))
+          .toList(),
+      totalAmount = (json['totalAmount'] ?? 0).toDouble(),
+      status = json['status'] ?? 'pending' {
     id = json['id'];
     userId = json['userId'];
+    referenceNumber = json['referenceNumber'];
     createdAt = json['createdAt'];
   }
 }
-
 
 class OrderItemModel {
   String? bookId;

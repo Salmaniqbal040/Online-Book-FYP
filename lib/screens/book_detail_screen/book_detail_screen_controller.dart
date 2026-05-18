@@ -137,7 +137,11 @@ class BookDetailScreenController extends GetxController {
 
       _baseController.hideProgress();
       Get.find<CartScreenController>().refreshCart();
-      Get.back();
+      Get.snackbar(
+        "Success",
+        "Book added to cart",
+      );
+     await Get.offAll(()=> NavigationScreen());
       update();
     } catch (e) {
       _baseController.hideProgress();

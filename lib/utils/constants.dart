@@ -96,6 +96,8 @@ class AppAssets {
   static const FAV_UNSELECTED = 'assets/images/svg/fav_unsel.svg';
   static const PRO_SELECTED = 'assets/images/svg/pro_sel.svg';
   static const PRO_UNSELECTED = 'assets/images/svg/pro_unsel.svg';
+  static const EMPTY_CART = 'assets/images/svg/empty.svg';
+  static const LOGO_NEW = 'assets/images/svg/logonew.svg';
 
   static const HOMETAB = 'assets/images/svg/drawer.svg';
   static const ARROW_LEFT_ICON = 'assets/images/png/short_left.png';

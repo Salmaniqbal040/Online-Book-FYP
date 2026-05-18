@@ -12,6 +12,8 @@ import 'package:online_book_shop_fyp/screens/navigation_screen/navigation_screen
 import '../../auth_controller.dart';
 import '../../main.dart';
 import '../../utils/base_controller.dart';
+import '../../utils/user_controller.dart';
+import '../cart_screen/cart_screen_controller.dart';
 
 class LoginScreenController extends GetxController{
 
@@ -68,7 +70,10 @@ class LoginScreenController extends GetxController{
       String role = userDoc['role'];
       Get.find<AuthController>().setRole(role);
       _baseController.hideProgress();
-
+      final userController = Get.put(UserController());
+      final cartController = Get.put(CartScreenController());
+      await userController.getUser();   // 🔥 fetch fresh user data
+      await cartController.fetchUserCart();
       if (role == 'admin') {
         Get.offAll(() => AdminNavigationScreen());
       } else {

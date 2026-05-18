@@ -28,7 +28,11 @@ class BookDetailScreen extends StatelessWidget {
                   GetBuilder<BookDetailScreenController>(
                     builder: (controller) {
                       if (_controller.isLoading) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.NEWOFF,
+                          ),
+                        );
                       }
 
                       if (_controller.book == null) {
@@ -44,7 +48,7 @@ class BookDetailScreen extends StatelessWidget {
                               top: 26,
                               bottom: 20,
                             ),
-                            color: AppColors.BROWN,
+                            color: AppColors.DEEP_BLUE,
                             child: Column(
                               children: [
                                 Row(
@@ -55,7 +59,10 @@ class BookDetailScreen extends StatelessWidget {
                                       onTap: () {
                                         Get.back();
                                       },
-                                      child: const Icon(Icons.arrow_back_ios),
+                                      child: const Icon(
+                                        Icons.arrow_back_ios,
+                                        color: AppColors.BACKGROUNDCOLOR,
+                                      ),
                                     ),
                                     auth.isAdmin
                                         ? const SizedBox.shrink()
@@ -73,6 +80,8 @@ class BookDetailScreen extends StatelessWidget {
                                                     )
                                                   : SvgPicture.asset(
                                                       AppAssets.HEART_ICON,
+                                                      color: AppColors
+                                                          .BACKGROUNDCOLOR,
                                                     ),
                                             ),
                                           ),
@@ -109,7 +118,7 @@ class BookDetailScreen extends StatelessWidget {
                                   child: Text(
                                     _controller.book!.name ?? 'No Title',
                                     style: const TextStyle(
-                                      color: AppColors.BLACK,
+                                      color: AppColors.NEWOFF,
                                       fontSize: 17,
                                       fontFamily: AppFonts.INTER_Medium,
                                     ),
@@ -124,7 +133,7 @@ class BookDetailScreen extends StatelessWidget {
                                     const Text(
                                       'Author',
                                       style: TextStyle(
-                                        color: AppColors.BLACK,
+                                        color: AppColors.CREAM,
                                         fontSize: 18,
                                         fontFamily: AppFonts.INTER_SEMIBOLD,
                                       ),
@@ -155,7 +164,7 @@ class BookDetailScreen extends StatelessWidget {
 
                                                   child: Icon(
                                                     Icons.remove,
-                                                    color: AppColors.BLACK,
+                                                    color: AppColors.DEEP_BLUE,
                                                     size: 18,
                                                   ),
                                                   // Text(
@@ -173,10 +182,10 @@ class BookDetailScreen extends StatelessWidget {
                                                 Text(
                                                   '${_controller.count}',
                                                   style: TextStyle(
-                                                    color: AppColors.BROWN,
+                                                    color: AppColors.NEWOFF,
                                                     fontSize: 14,
-                                                    fontFamily: AppFonts
-                                                        .INTER_SEMIBOLD,
+                                                    fontFamily:
+                                                        AppFonts.INTER_SEMIBOLD,
                                                   ),
                                                 ),
 
@@ -186,19 +195,9 @@ class BookDetailScreen extends StatelessWidget {
                                                   },
                                                   child: Icon(
                                                     Icons.add_rounded,
-                                                    color: AppColors.BLACK,
+                                                    color: AppColors.DEEP_BLUE,
                                                     size: 18,
                                                   ),
-
-                                                  // Text(
-                                                  //   '+',
-                                                  //   style: TextStyle(
-                                                  //     color: AppColors.BLACK,
-                                                  //     fontSize: 20,
-                                                  //     fontFamily:
-                                                  //         AppFonts.INTER_BOLD,
-                                                  //   ),
-                                                  // ),
                                                 ),
                                               ],
                                             ),
@@ -210,7 +209,7 @@ class BookDetailScreen extends StatelessWidget {
                                 Text(
                                   _controller.book!.author ?? 'No Auth',
                                   style: TextStyle(
-                                    color: Color(0xff666666),
+                                    color: Color(0xffB6C2C9),
                                     fontSize: 14,
                                   ),
                                 ),
@@ -218,7 +217,7 @@ class BookDetailScreen extends StatelessWidget {
                                 const Text(
                                   'Overview of the Book',
                                   style: TextStyle(
-                                    color: AppColors.BLACK,
+                                    color: AppColors.CREAM,
                                     fontSize: 18,
                                     fontFamily: AppFonts.INTER_SEMIBOLD,
                                   ),
@@ -227,7 +226,7 @@ class BookDetailScreen extends StatelessWidget {
                                 Text(
                                   _controller.book!.description ?? 'No Auth',
                                   style: TextStyle(
-                                    color: Color(0xff666666),
+                                    color: Color(0xffB6C2C9),
                                     fontSize: 13,
                                   ),
                                 ),
@@ -235,7 +234,7 @@ class BookDetailScreen extends StatelessWidget {
                                 Text(
                                   '\$${_controller.book!.price}',
                                   style: TextStyle(
-                                    color: AppColors.BROWN,
+                                    color: AppColors.NEWOFF,
                                     fontSize: 24,
                                   ),
                                 ),

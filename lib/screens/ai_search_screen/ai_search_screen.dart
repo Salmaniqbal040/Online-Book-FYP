@@ -26,13 +26,13 @@ class AiSearchScreen extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: () => Get.back(),
-                  child: Icon(Icons.arrow_back_ios_new_rounded),
+                  child: Icon(Icons.arrow_back_ios_new_rounded,color: AppColors.DEEP_BLUE,),
                 ),
                 Text(
                   textAlign: TextAlign.center,
                   'Find Your Perfect Book',
                   style: TextStyle(
-                    color: AppColors.BROWN,
+                    color: AppColors.NEWOFF,
                     fontFamily: AppFonts.INTER_SEMIBOLD,
 
                     fontSize: 24,
@@ -48,18 +48,20 @@ class AiSearchScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               'Tell us your requirement and we’ll recommend the best books',
               style: TextStyle(
-                color: AppColors.LIGHT_GREY,
+                color: AppColors.LIGHT_GREY_N,
                 fontFamily: AppFonts.INTER_REGULAR,
                 fontSize: 16,
               ),
             ),
             TextFormField(
+              cursorColor: AppColors.CREAM,
               controller: _controller.searchController,
               maxLines: 10,
+              style: TextStyle(color: AppColors.NEWOFF),
               decoration: InputDecoration(
                 hintText: 'Your Requirement',
                 hintStyle: TextStyle(
-                  color: AppColors.BLACK.withOpacity(.50),
+                  color: AppColors.LIGHT_GREY_N,
                   fontSize: 14,
                   fontFamily: AppFonts.INTER_REGULAR,
                 ),

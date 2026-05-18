@@ -11,17 +11,19 @@ class BookDetails extends StatelessWidget {
     this.imageUrl,
     this.name,
     this.price,
-    this.author, this.id, this.isLiked, this.isShow,  this.toggleLike,
+    this.author, this.id, this.isLiked, this.isShow,  this.toggleLike, this.quantity, this.isquantity = false,
 
   });
 
   final String? imageUrl;
   final String? name;
   final String? price;
+  final String? quantity;
   final String? author;
   final String? id;
   final bool?  isLiked;
   final bool? isShow;
+  final bool? isquantity ;
   final void Function()? toggleLike;
 
   @override
@@ -74,13 +76,30 @@ class BookDetails extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    name ?? 'Unknown Book',
-                    style: const TextStyle(
-                      color: AppColors.CREAM,
-                      fontSize: 16,
-                      fontFamily: AppFonts.INTER_Medium
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          name ?? 'Unknown Book',
+                          style: const TextStyle(
+                            color: AppColors.CREAM,
+                            fontSize: 16,
+                            fontFamily: AppFonts.INTER_Medium
+                          ),
+                        ),
+                      ),
+                      if(isquantity == true)
+
+                      Text(
+                        'x$quantity',
+                        style: const TextStyle(
+                            color: AppColors.NEWOFF,
+                            fontSize: 17,
+                            fontFamily: AppFonts.INTER_Medium
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 10),
@@ -117,7 +136,7 @@ class BookDetails extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 10),
+                //  const SizedBox(height: 10),
 
                   Align(
                     alignment: Alignment.centerRight,

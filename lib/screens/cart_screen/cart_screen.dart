@@ -37,7 +37,7 @@ class CartScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.start,
 
                             children: [
-                              Center(child: SvgPicture.asset(AppAssets.CART_BIG_ICON)),
+                              Center(child: SvgPicture.asset(AppAssets.EMPTY_CART)),
                             ],
                           ),
                         );
@@ -196,10 +196,10 @@ class CartScreen extends StatelessWidget {
                 text: 'Checkout',
                 onTap: () async {
 
-                  print('object>>>>>>>>>>>${_controller.books.length}');
-                 final ids = _controller.cartItems.map((e) => e.bookId!).toList();
-                  print('object>>>>>>>>>>>${ids}');
-                  Get.to(()=> ShippingScreen(ids: ids,));
+
+
+
+                  Get.to(()=> ShippingScreen( cartItems: _controller.cartItems,));
 
 
                 } ,

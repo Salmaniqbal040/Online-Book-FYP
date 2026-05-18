@@ -4,12 +4,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:online_book_shop_fyp/utils/base_controller.dart';
 
 import '../../models/book_model.dart';
 import '../ai_suggestion_books/ai_suggestion_books.dart';
 
 class AiSearchScreenController extends GetxController {
   final TextEditingController searchController = TextEditingController();
+  BaseController _baseController = BaseController(Get.context, () {});
 
   bool isLoading = false;
   String errorMessage = '';
@@ -80,7 +82,7 @@ FORMAT:
     }
 
     try {
-      isLoading = true;
+      _baseController.showProgress();
       update();
 
       // Fetch all books from Firestore
@@ -96,7 +98,7 @@ FORMAT:
       // Call Gemini API
       final response = await http.post(
         Uri.parse(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyCAi3SXlw17zTPHpF-737Cnvr0whOHv27s',
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyDMNyBUY8u78N41b09HsWx5GMrO7_3kQ_0',
         ),
         
         headers: {'Content-Type': 'application/json'},
@@ -128,6 +130,8 @@ FORMAT:
         await _fetchBooksByIds(ids);
 
         /// Navigate to suggestions screen
+        _baseController.hideProgress();
+
         Get.to(()=> AiSuggestionBooks(books: recommendedBooks));
         searchController.clear();
       } catch (e) {
@@ -138,7 +142,7 @@ FORMAT:
       Get.snackbar('AI Error', e.toString());
       debugPrint(e.toString());
     } finally {
-      isLoading = false;
+      _baseController.hideProgress();
       update();
     }
   }

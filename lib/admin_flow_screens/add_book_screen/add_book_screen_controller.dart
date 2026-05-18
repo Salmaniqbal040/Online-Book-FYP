@@ -18,6 +18,7 @@ class AddBookScreenController extends GetxController {
   File? image;
   Rx<File?> image1 = Rx<File?>(null);
   final supabase = Supabase.instance.client;
+  String? networkImage;
 
   void pickImage(ImageSource source) async {
     final picker = ImagePicker();
@@ -60,25 +61,47 @@ class AddBookScreenController extends GetxController {
   }
 
   Future<String> uploadImage() async {
-    if (image == null) {
-      return "";
-    } else {
+
+    /// 🔥 If admin picked local image
+    if (image != null) {
+
       try {
+
         final fileName =
-            '${DateTime.now().millisecondsSinceEpoch.toString()}.jpg';
-        await supabase.storage.from('images').upload(fileName, image!);
+            '${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+        await supabase.storage
+            .from('images')
+            .upload(fileName, image!);
+
         String imageUrl = supabase.storage
             .from('images')
             .getPublicUrl(fileName);
-        print('-------------------------->>>>>>>>>>>>>>>>>>>>>>>>>$imageUrl');
+
         return imageUrl;
+
       } catch (e) {
+
         Get.dialog(
-          AlertDialog(title: Text('Error!'), content: Text(e.toString())),
+          AlertDialog(
+            title: Text('Error!'),
+            content: Text(e.toString()),
+          ),
         );
+
         return "";
       }
     }
+
+    /// 🔥 If API image exists
+    if (networkImage != null &&
+        networkImage!.isNotEmpty) {
+
+      return networkImage!;
+    }
+
+    /// 🔥 No image at all
+    return "";
   }
 
 

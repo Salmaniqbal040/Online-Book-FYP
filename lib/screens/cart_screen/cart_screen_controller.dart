@@ -23,15 +23,21 @@ class CartScreenController extends GetxController {
 
   Future<void> fetchUserCart() async {
     try {
+
+      cartItems.clear();
+      books.clear();
       final snapshot = await FirebaseFirestore.instance
           .collection(CartItemModel.tableName)
           .where('userId', isEqualTo: userId)
           .get();
 
-      cartItems = snapshot.docs
-          .map((doc) => CartItemModel.fromJson(doc.data()))
-          .toList();
+      cartItems = snapshot.docs.map((doc) {
+        final item = CartItemModel.fromJson(doc.data());
 
+        item.id = doc.id;
+
+        return item;
+      }).toList();
       await fetchBooks();
 
       isLoading = false;
@@ -46,9 +52,12 @@ class CartScreenController extends GetxController {
   Future<void> fetchBooks() async {
     books.clear();
 
-     ids = cartItems.map((e) => e.bookId!).toList();
+    ids = cartItems.map((e) => e.bookId!).toList();
 
-    if (ids.isEmpty) return;
+    if (ids.isEmpty) {
+      update(); // IMPORTANT
+      return;
+    }
 
     final snapshot = await FirebaseFirestore.instance
         .collection(BookModel.tableName)
@@ -58,6 +67,7 @@ class CartScreenController extends GetxController {
     books = snapshot.docs
         .map((doc) => BookModel.fromJson(doc.data()))
         .toList();
+
 
     update();
   }
@@ -93,17 +103,17 @@ class CartScreenController extends GetxController {
   Future<void> removeFromCart(int index) async {
     try {
       final cartId = cartItems[index].id;
+      final bookId = cartItems[index].bookId;
 
-      // 🔥 Delete from Firestore
       await FirebaseFirestore.instance
           .collection(CartItemModel.tableName)
           .doc(cartId)
           .delete();
 
-      // 🔥 Remove locally (important for UI)
       cartItems.removeAt(index);
-      books.removeAt(index);
 
+      books.removeWhere((book) => book.id == bookId);
+print('remove Book????????????${books.length}');
       update();
     } catch (e) {
       debugPrint('Remove cart error: $e');

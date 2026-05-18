@@ -53,6 +53,15 @@ class SignUpScreen extends StatelessWidget {
                             ),
                     ),
                   ),
+                  SizedBox(height: 8),
+                  const Text(
+                    'Add Image',
+                    style: TextStyle(
+                      color: AppColors.CREAM,
+                      fontSize: 14,
+                      fontFamily: AppFonts.INTER_REGULAR,
+                    ),
+                  ),
                   const SizedBox(height: 35),
                   Column(
                     children: [

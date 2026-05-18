@@ -24,20 +24,23 @@ class EditProfileScreen extends StatelessWidget {
               Row(
                 children: [
                   InkWell(
-                      onTap: () {
-                        Get.back();
-                      },
-                      child: const Icon(Icons.arrow_back_ios)),
-                  const SizedBox(
-                    width: 12,
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      color: AppColors.DEEP_BLUE,
+                    ),
                   ),
+                  const SizedBox(width: 12),
                   const Text(
                     'Edit Profile',
                     style: TextStyle(
-                        color: AppColors.BROWN,
-                        fontSize: 24,
-                        fontFamily: AppFonts.INTER_Medium),
-                  )
+                      color: AppColors.NEWOFF,
+                      fontSize: 24,
+                      fontFamily: AppFonts.INTER_Medium,
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: 29),
@@ -47,8 +50,9 @@ class EditProfileScreen extends StatelessWidget {
                   height: 85,
                   width: 85,
                   decoration: BoxDecoration(
-                      color: const Color(0xffEDF1FA),
-                      borderRadius: BorderRadius.circular(25)),
+                    color: const Color(0xffEDF1FA),
+                    borderRadius: BorderRadius.circular(25),
+                  ),
                   child: Image.asset(AppAssets.EMOJI),
                 ),
               ),
@@ -70,17 +74,16 @@ class EditProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 16),
               InkWell(
-                onTap: (){
-                  Get.to(()=>ChangePasswordScreen());
+                onTap: () {
+                  Get.to(() => ChangePasswordScreen());
                 },
                 child: Text(
                   'Change  password?',
-                  style: TextStyle(
-                      color: AppColors.BLACK.withOpacity(.50), fontSize: 16),
+                  style: TextStyle(color: AppColors.CREAM, fontSize: 16),
                 ),
               ),
               SizedBox(height: 25),
-              CustomBigButton(text: 'Save')
+              CustomBigButton(text: 'Save'),
             ],
           ),
         ),

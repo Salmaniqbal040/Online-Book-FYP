@@ -17,7 +17,7 @@ class AdminHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20),
         child: SingleChildScrollView(
@@ -32,7 +32,7 @@ class AdminHomeScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 24,
                   fontFamily: AppFonts.INTER_Medium,
-                  color: Color(0xff333333),
+                  color: AppColors.NEWOFF,
                 ),
               ),
               const SizedBox(height: 21),
@@ -65,7 +65,7 @@ class AdminHomeScreen extends StatelessWidget {
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
-                              color: AppColors.WHITE,
+                              color: AppColors.DEEP_BLUE,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(12),
@@ -90,7 +90,7 @@ class AdminHomeScreen extends StatelessWidget {
                                   Text(
                                     category.name ?? '',
                                     style: const TextStyle(
-                                      color: AppColors.BLACK,
+                                      color: AppColors.CREAM,
                                       fontSize: 14,
                                       fontFamily: AppFonts.INTER_REGULAR,
                                     ),

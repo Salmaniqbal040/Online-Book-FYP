@@ -22,16 +22,16 @@ class LoginScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 27, right: 27),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox(height: 100),
-              Center(child: Image.asset(AppAssets.MAIN_LOGO, height: 156)),
-              const SizedBox(height: 68),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 100),
+                Center(child: SvgPicture.asset(AppAssets.LOGO_NEW,height: 156,)),
+                const SizedBox(height: 68),
 
-              Expanded(
-                child: Column(
+                Column(
                   children: [
                     CustomTextField(
                       controller: _controller.emailController,
@@ -67,36 +67,36 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 15),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                const SizedBox(height: 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
 
-                children: [
-                  const Text(
-                    AppString.DONOTACCOUNT,
-                    style: TextStyle(
-                      color: AppColors.CREAM,
-                      fontSize: 13,
-                      fontFamily: AppFonts.INTER_REGULAR,
-                    ),
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Get.to(() => const SignUpScreen());
-                    },
-                    child: const Text(
-                      ' Create an account',
+                  children: [
+                    const Text(
+                      AppString.DONOTACCOUNT,
                       style: TextStyle(
-                        color: AppColors.NEWOFF,
+                        color: AppColors.CREAM,
                         fontSize: 13,
                         fontFamily: AppFonts.INTER_REGULAR,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    InkWell(
+                      onTap: () {
+                        Get.to(() => const SignUpScreen());
+                      },
+                      child: const Text(
+                        ' Create an account',
+                        style: TextStyle(
+                          color: AppColors.NEWOFF,
+                          fontSize: 13,
+                          fontFamily: AppFonts.INTER_REGULAR,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

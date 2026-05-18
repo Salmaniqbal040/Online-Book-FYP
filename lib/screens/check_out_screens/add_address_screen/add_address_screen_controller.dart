@@ -11,9 +11,9 @@ import 'package:uuid/uuid.dart';
 
 import '../../../utils/base_controller.dart';
 import '../../../utils/constants.dart';
+import '../shipping_screen/shipping_screen.dart';
 
 class AddAddressScreenController extends GetxController {
-
   FirebaseFirestore firestore = FirebaseFirestore.instance;
   String userId = FirebaseAuth.instance.currentUser!.uid;
   final BaseController _baseController = BaseController(Get.context, () {});
@@ -86,7 +86,7 @@ class AddAddressScreenController extends GetxController {
       _baseController.showProgress();
       String addressId = const Uuid().v4();
       UserAddress address = UserAddress()
-      ..id = addressId
+        ..id = addressId
         ..title = title
         ..block = block
         ..streetName = street
@@ -97,26 +97,26 @@ class AddAddressScreenController extends GetxController {
         ..phoneNumber = phone
         ..extraDescription = des;
 
-
       // UserModel userModel = UserModel();
       //
       // userModel.address ??= [];
       // userModel.address!.add(address);
 
-
       await FirebaseFirestore.instance
           .collection(UserModel.tabelName)
           .doc(userId)
           .update({
-        'address': FieldValue.arrayUnion([
-          address.toJson(),
-        ]),
-      });
+            'address': FieldValue.arrayUnion([address.toJson()]),
+          });
 
       _baseController.hideProgress();
 
+      update();
+      Get.back(result: true);
+    } catch (e) {
 
-      Get.to(()=> AddressScreen() );
-    } catch (e) {}
+
+      debugPrint(e.toString());
+    }
   }
 }

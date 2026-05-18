@@ -16,7 +16,7 @@ class SplashScreen extends StatelessWidget {
       backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: Padding(
         padding: const EdgeInsets.only(left: 26,right: 26,),
-        child: Center(child: Image.asset(AppAssets.MAIN_LOGO, fit: BoxFit.scaleDown,)),
+        child: Center(child: SvgPicture.asset(AppAssets.LOGO_NEW)),
       ),
     );
   }
