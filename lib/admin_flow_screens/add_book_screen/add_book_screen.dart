@@ -18,6 +18,8 @@ class AddBookScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    _controller.networkImage = networkImage;
     _controller.bookNameController.text = title ?? "";
 
     _controller.bookAuthController.text = author ?? "";

@@ -232,7 +232,7 @@ class BookDetailScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
-                                  '\$${_controller.book!.price}',
+                                  'Rs.${_controller.book!.price}',
                                   style: TextStyle(
                                     color: AppColors.NEWOFF,
                                     fontSize: 24,

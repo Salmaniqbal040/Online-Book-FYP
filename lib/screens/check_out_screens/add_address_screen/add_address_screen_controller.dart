@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:online_book_shop_fyp/models/user_model.dart';
 import 'package:online_book_shop_fyp/network_sevices/network_services.dart';
 import 'package:online_book_shop_fyp/screens/check_out_screens/address_screen/address_screen.dart';
+import 'package:online_book_shop_fyp/utils/user_controller.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../utils/base_controller.dart';
@@ -17,6 +18,7 @@ class AddAddressScreenController extends GetxController {
   FirebaseFirestore firestore = FirebaseFirestore.instance;
   String userId = FirebaseAuth.instance.currentUser!.uid;
   final BaseController _baseController = BaseController(Get.context, () {});
+  final UserController userController = Get.put(UserController());
 
   final titleController = TextEditingController();
   final blockController = TextEditingController();
@@ -108,6 +110,9 @@ class AddAddressScreenController extends GetxController {
           .update({
             'address': FieldValue.arrayUnion([address.toJson()]),
           });
+      userController.user?.address ??= [];
+      userController.user?.address!.add(address);
+      userController.update();
 
       _baseController.hideProgress();
 

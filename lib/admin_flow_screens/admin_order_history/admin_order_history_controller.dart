@@ -1,23 +1,26 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'package:online_book_shop_fyp/utils/base_controller.dart';
+import 'package:flutter/widgets.dart';
 import '../../models/order_model.dart';
 
 class AdminOrderHistoryController extends GetxController {
   List<OrderModel> allOrders = [];
   bool isLoading = false;
+  BaseController _baseController = BaseController(Get.context, () {});
   @override
-  void onInit() {
-    super.onInit();
-
+  void onReady() {
+    super.onReady();
     fetchOrders();
   }
   /// ✅ FETCH ALL ORDERS
   Future<void> fetchOrders() async {
     try {
-      isLoading = true;
-      update();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _baseController.showProgress();
+      });
 
       final snapshot = await FirebaseFirestore.instance
           .collection('orders')
@@ -25,25 +28,54 @@ class AdminOrderHistoryController extends GetxController {
           .get();
 
       allOrders = snapshot.docs
-          .map(
-            (doc) => OrderModel.fromJson(doc.data()),
-      )
+          .map((doc) => OrderModel.fromJson(doc.data()))
           .toList();
 
+      _baseController.hideProgress();
+
+      update();
     } catch (e) {
       debugPrint("Fetch Orders Error: $e");
-    } finally {
-      isLoading = false;
-      update();
     }
   }
 
   /// 🔄 REFRESH ORDERS
   Future<void> refreshOrders() async {
+    print('object');
     await fetchOrders();
   }
 
   /// 🗑 DELETE ORDER (optional but useful for admin)
+  Future<void> showDeleteDialog(String orderId) async {
+    bool? confirm = await Get.dialog<bool>(
+      AlertDialog(
+        title: const Text('Delete Order'),
+        content: const Text(
+          'Are you sure you want to delete this order?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(result: false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Get.back(result: true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true) {
+      await deleteOrder(orderId);
+
+      Get.snackbar(
+        'Success',
+        'Order deleted successfully',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
+  }
   Future<void> deleteOrder(String orderId) async {
     try {
       await FirebaseFirestore.instance

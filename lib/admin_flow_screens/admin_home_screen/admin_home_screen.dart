@@ -35,6 +35,7 @@ class AdminHomeScreen extends StatelessWidget {
                   color: AppColors.NEWOFF,
                 ),
               ),
+
               const SizedBox(height: 21),
               GetBuilder<AdminHomeScreenController>(
                 init: AdminHomeScreenController(),
@@ -57,7 +58,7 @@ class AdminHomeScreen extends StatelessWidget {
 
                       return GestureDetector(
                         onTap: () {
-                          Get.to(() => AdminBooksDetailsScreen(catId: category.id!));
+                          Get.to(() => AdminBooksDetailsScreen(catId: category.id!, catName: category.name!));
                         },
                         child: Material(
                           elevation: 3,

@@ -18,35 +18,35 @@ class AdminNavigationScreen extends StatelessWidget {
     Widget _buildBody() {
       switch (_controller.selectedIndex.value) {
         case 0:
-          return  AdminHomeScreen();
+          return AdminHomeScreen();
         case 1:
-          return  AddBookScreen();
+          return AddBookScreen();
         case 2:
-          return  AdminOrderHistory();
+          return AdminOrderHistory();
         default:
           return const SizedBox.shrink();
       }
     }
+
     return Scaffold(
       backgroundColor: AppColors.BACKGROUNDCOLOR,
       key: _controller.scaffoldkey,
       //drawer: const CustomDrawer(),
-      body: Obx(
-        () {
-          Widget body;
-          switch (_controller.selectedIndex.value) {
-            case 0:
-              body = AdminHomeScreen();
-              break;
-            case 1:
-              body = AddBookScreen();
-              break;
-            case 2:
-              body =  AdminOrderHistory();
-              break;
-            default:
-              body = const SizedBox.shrink();
-          }
+      body: Obx(() {
+        Widget body;
+        switch (_controller.selectedIndex.value) {
+          case 0:
+            body = AdminHomeScreen();
+            break;
+          case 1:
+            body = AddBookScreen();
+            break;
+          case 2:
+            body = AdminOrderHistory();
+            break;
+          default:
+            body = const SizedBox.shrink();
+        }
         return SafeArea(
           child: ColoredBox(
             color: _controller.selectedIndex.value == 3
@@ -111,25 +111,22 @@ class AdminNavigationScreen extends StatelessWidget {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () async {
-
                             final String? barcode = await Get.to(
-                                  () => const ScanBookScreen(),
+                              () => const ScanBookScreen(),
                             );
 
                             /// If no barcode scanned
                             if (barcode == null) return;
 
-                           // _controller.selectedIndex.value = 1;
+                            // _controller.selectedIndex.value = 1;
 
                             /// 🔥 Add Book
                             print('object>>>>>>>>>>>>>>$barcode');
-                            await _controller.addBookByBarcode(
-                              isbn: barcode,
-
-                            );
+                            await _controller.addBookByBarcode(isbn: barcode);
                             print('object>>>>>>>>>>>>>>$barcode');
+
                             /// 🔥 Return Back
-                          //  Get.back();
+                            //  Get.back();
                           },
 
                           child: Column(
@@ -183,20 +180,20 @@ class AdminNavigationScreen extends StatelessWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(
-                                _controller.selectedIndex.value == 2
-                                    ? AppAssets.SELECTED_ORDER_ICON
-                                    : AppAssets.UNSELECTED_ORDER_ICON,
-                                fit: BoxFit.scaleDown,
-                                height: 22,
-                                color: AppColors.DEEP_BLUE,
-                              ),
-                              // SvgPicture.asset(
-                              //   _controller.selectedIndex.value == 2
-                              //       ? AppAssets.SELECTED_HEART_ICON
-                              //       : AppAssets.UNSELECTED_HEART_ICON,
-                              //   fit: BoxFit.scaleDown,
-                              // ),
+                              _controller.selectedIndex.value == 2
+                                  ? Image.asset(
+                                      AppAssets.SELECTED_ORDER_ICON,
+                                      fit: BoxFit.scaleDown,
+                                      height: 22,
+                                      color: AppColors.NEWOFF,
+                                    )
+                                  : Image.asset(
+                                      AppAssets.UNSELECTED_ORDER_ICON,
+                                      fit: BoxFit.scaleDown,
+                                      height: 22,
+                                      color: AppColors.DEEP_BLUE,
+                                    ),
+
                               const SizedBox(height: 3),
                               Text(
                                 'Orders',
@@ -218,8 +215,8 @@ class AdminNavigationScreen extends StatelessWidget {
               ],
             ),
           ),
-        );}
-      ),
+        );
+      }),
     );
   }
 }

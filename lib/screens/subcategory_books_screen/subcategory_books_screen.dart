@@ -5,10 +5,10 @@ import 'package:online_book_shop_fyp/utils/constants.dart';
 import 'package:online_book_shop_fyp/widgets/book_details.dart';
 
 class SubCategoryBooksScreen extends StatelessWidget {
-  const SubCategoryBooksScreen({super.key, this.subCategoryId});
+  const SubCategoryBooksScreen({super.key, this.subCategoryId, required this.catName});
 
   final subCategoryId;
-
+final String catName;
   @override
   Widget build(BuildContext context) {
     final _controller = Get.put(
@@ -29,23 +29,23 @@ class SubCategoryBooksScreen extends StatelessWidget {
                       onTap: () {
                         Get.back();
                       },
-                      child: const Icon(Icons.arrow_back_ios),
+                      child: const Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.DEEP_BLUE,
+                      ),
                     ),
                     const SizedBox(width: 8),
-                    const Text('Kuwait University'),
+                    Text(
+                      catName,
+                      style: TextStyle(
+                        color: AppColors.CREAM,
+                        fontSize: 24,
+                        fontFamily: AppFonts.INTER_Medium,
+                      ),
+                    ),
                   ],
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 32),
-                  child: Text(
-                    'Health Sciences',
-                    style: TextStyle(
-                      color: AppColors.CREAM,
-                      fontSize: 24,
-                      fontFamily: AppFonts.INTER_Medium,
-                    ),
-                  ),
-                ),
+
                 const SizedBox(height: 10),
                 Row(
                   children: [

@@ -141,7 +141,7 @@ class BookDetails extends StatelessWidget {
                   Align(
                     alignment: Alignment.centerRight,
                     child: Text(
-                      price != null ? '\$$price' : '\$0.00',
+                      price != null ? 'Rs.$price' : 'Rs.0',
                       style: const TextStyle(
                         color: AppColors.NEWOFF,
                         fontSize: 12,

@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../models/category_model.dart';
 import '../../utils/base_controller.dart';
+import '../admin_navigation_screen/admin_navigation_screen.dart';
 
 class AddBookScreenController extends GetxController {
   //////////******************* Image Selected ***********************////////////////
@@ -43,7 +44,7 @@ class AddBookScreenController extends GetxController {
           GestureDetector(
             onTap: () {
               pickImage(ImageSource.camera);
-              Get.back();
+
             },
             child: Text('Camera'),
           ),
@@ -51,7 +52,7 @@ class AddBookScreenController extends GetxController {
           GestureDetector(
             onTap: () {
               pickImage(ImageSource.gallery);
-              Get.back();
+
             },
             child: Text('Gallery'),
           ),
@@ -114,6 +115,8 @@ void dispose() {
   void onInit() {
     super.onInit();
     fetchCategories();
+    bookNameController.text = Get.arguments?['title'] ?? '';
+
   }
 
 
@@ -182,7 +185,11 @@ void dispose() {
           .toList();
 
       if (subcategories.isNotEmpty) {
-        selectedSubCategory = subcategories.first; // default selected
+        selectedSubCategory ??= subcategories.first;
+        selectSubCat = selectedSubCategory!.id;
+      } else {
+        selectedSubCategory = null;
+        selectSubCat = null;
       }
 
       isSubLoading = false;
@@ -198,10 +205,14 @@ void dispose() {
 
   void onSubCategoryChanged(SubCategoryModel? value) {
     selectedSubCategory = value;
-    selectSubCat = selectedSubCategory?.id;
-    print('>>>>>>>>>>>>>$selectSubCat');
+
+    selectSubCat = value?.id;
+
+    print('Selected SubCategory ID: $selectSubCat');
+
     update();
   }
+
 
   ///////////////////********* Upload Data Firebase ***************//////////////////
 
@@ -288,12 +299,20 @@ void dispose() {
       ..price = bookPrice
       ..stock =bookStock;
 
-      FirebaseFirestore.instance
+    await  FirebaseFirestore.instance
           .collection(BookModel.tableName)
           .doc(docId)
           .set(bookModel.toJson());
       _baseController.hideProgress();
+      Get.snackbar(
+        'Success',
+        'Book Added Successfully',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
+      );
 
+      Get.offAll(() => AdminNavigationScreen());
       bookNameController.clear();
       bookAuthController.clear();
       priceController.clear();

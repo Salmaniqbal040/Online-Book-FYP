@@ -476,10 +476,12 @@ class ShippingScreen extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: () async {
+
+                    _controller.showLoader();
                     if ((_controller.userController.user?.address?.isNotEmpty ??
                         false)) {
                       String? paymentId = await StripeService.chargeAmount(
-                        1000, // _controller.total,
+                        _controller.total, // _controller.total,
                       );
 
                       if (paymentId != null) {
@@ -487,8 +489,10 @@ class ShippingScreen extends StatelessWidget {
                         print("Payment ID: $paymentId");
 
                         _controller.orderPlace();
+                        _controller.hideLoader();
                         Get.to(() => const OrderPlaceScreen());
                       } else {
+                        _controller.hideLoader();
                         // ❌ Payment failed or cancelled
                         Get.snackbar(
                           "Payment Failed",

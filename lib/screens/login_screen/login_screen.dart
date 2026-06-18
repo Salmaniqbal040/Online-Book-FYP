@@ -30,7 +30,6 @@ class LoginScreen extends StatelessWidget {
                 const SizedBox(height: 100),
                 Center(child: SvgPicture.asset(AppAssets.LOGO_NEW,height: 156,)),
                 const SizedBox(height: 68),
-
                 Column(
                   children: [
                     CustomTextField(

@@ -98,7 +98,7 @@ FORMAT:
       // Call Gemini API
       final response = await http.post(
         Uri.parse(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyDMNyBUY8u78N41b09HsWx5GMrO7_3kQ_0',
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=',
         ),
         
         headers: {'Content-Type': 'application/json'},

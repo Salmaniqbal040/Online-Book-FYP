@@ -19,10 +19,18 @@ class ShippingScreenController extends GetxController {
   List<CartItemModel> cartItems = [];
   double total = 0;
   String? userId = FirebaseAuth.instance.currentUser!.uid;
-  final BaseController _baseController = BaseController(Get.context, () {});
+  final  _baseController = BaseController(Get.context, () {});
   final userController = Get.find<UserController>();
   final cartsList = Get.find<CartScreenController>();
 
+
+  void showLoader() {
+    _baseController.showProgress();
+  }
+
+  void hideLoader() {
+    _baseController.hideProgress();
+  }
   @override
   void onInit() {
     // TODO: implement onInit

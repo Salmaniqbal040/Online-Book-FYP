@@ -146,6 +146,8 @@ class AdminNavigationScreenController extends GetxController {
 
       final book = data[bookKey];
 
+
+      print("book>>>${jsonEncode(book)}");
       final String title = book["title"] ?? "";
 
       final String author =

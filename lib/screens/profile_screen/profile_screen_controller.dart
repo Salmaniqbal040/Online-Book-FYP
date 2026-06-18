@@ -13,7 +13,7 @@ class ProfileScreenController extends GetxController {
   GlobalKey<ScaffoldState>();
 
   final UserController userController =
-  Get.find<UserController>();
+  Get.put(UserController());
 
   Rx<int> selectedIndex = 0.obs;
 

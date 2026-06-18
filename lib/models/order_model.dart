@@ -7,7 +7,8 @@ class OrderModel {
   String? userId;
   String? referenceNumber;
   List<OrderItemModel> items;
-
+  String? userName;
+  String? userEmail;
   double totalAmount;
   String status; // pending, confirmed, shipped, delivered, cancelled
   Timestamp? createdAt;
@@ -16,6 +17,8 @@ class OrderModel {
     this.id,
     this.userId,
     required this.items,
+    this.userName,
+    this.userEmail,
     this.referenceNumber,
     required this.totalAmount,
     this.status = 'pending',
@@ -29,6 +32,8 @@ class OrderModel {
       'referenceNumber': referenceNumber,
       'items': items.map((e) => e.toJson()).toList(),
       'totalAmount': totalAmount,
+      'userName': userName,
+      'userEmail': userEmail,
       'status': status,
       'createdAt': FieldValue.serverTimestamp(),
     };
@@ -41,6 +46,8 @@ class OrderModel {
       totalAmount = (json['totalAmount'] ?? 0).toDouble(),
       status = json['status'] ?? 'pending' {
     id = json['id'];
+    userName = json['userName'];
+    userEmail = json['userEmail'];
     userId = json['userId'];
     referenceNumber = json['referenceNumber'];
     createdAt = json['createdAt'];

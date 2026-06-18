@@ -27,41 +27,46 @@ class SignUpScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(height: 100),
+                  const SizedBox(height: 80),
                   //Center(child: Image.asset(AppAssets.PEN_LOGO)),
-                  GestureDetector(
-                    onTap: () => controller.showDialoge(),
-                    child: Container(
-                      height: 100,
-                      width: 100,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.grey),
+                  Column(
+                    children: [
+                      GestureDetector(
+                        onTap: () => controller.showDialoge(),
+                        child: Container(
+                          height: 100,
+                          width: 100,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          child: controller.image != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadiusGeometry.circular(60),
+                                  child: Image.file(
+                                    controller.image!,
+                                    fit: BoxFit.cover,
+                                  ),
+                                )
+                              : Icon(
+                                  Icons.person,
+                                  size: 32,
+                                  color: AppColors.LIGHT_GREY_N,
+                                ),
+                        ),
                       ),
-                      child: controller.image != null
-                          ? ClipRRect(
-                              borderRadius: BorderRadiusGeometry.circular(60),
-                              child: Image.file(
-                                controller.image!,
-                                fit: BoxFit.scaleDown,
-                              ),
-                            )
-                          : Icon(
-                              Icons.person,
-                              size: 32,
-                              color: AppColors.LIGHT_GREY,
-                            ),
-                    ),
+                        SizedBox(height: 8),
+                      const Text(
+                        'Add Image',
+                        style: TextStyle(
+                          color: AppColors.CREAM,
+                          fontSize: 14,
+                          fontFamily: AppFonts.INTER_REGULAR,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 8),
-                  const Text(
-                    'Add Image',
-                    style: TextStyle(
-                      color: AppColors.CREAM,
-                      fontSize: 14,
-                      fontFamily: AppFonts.INTER_REGULAR,
-                    ),
-                  ),
+
                   const SizedBox(height: 35),
                   Column(
                     children: [

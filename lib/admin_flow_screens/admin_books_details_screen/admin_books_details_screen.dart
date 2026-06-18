@@ -6,44 +6,57 @@ import 'package:online_book_shop_fyp/widgets/book_details.dart';
 import 'admin_books_details_controller.dart';
 
 class AdminBooksDetailsScreen extends StatelessWidget {
-  AdminBooksDetailsScreen({super.key, required this.catId});
+  AdminBooksDetailsScreen({
+    super.key,
+    required this.catId,
+    required this.catName,
+  });
 
   final String catId;
+  final String catName;
 
   @override
   Widget build(BuildContext context) {
     final _controller = Get.put(AdminBooksDetailsController(categoryId: catId));
     return Scaffold(
+      backgroundColor: AppColors.BACKGROUNDCOLOR,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 23, right: 23, top: 20),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        Get.back();
-                      },
-                      child: const Icon(Icons.arrow_back_ios),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: const Icon(Icons.arrow_back_ios,color: AppColors.DEEP_BLUE,),
+                  ),
+                  const SizedBox(width: 8),
+
+                  Text(
+                    catName,
+                    style: TextStyle(
+                      color: AppColors.NEWOFF,
+                      fontSize: 24,
+                      fontFamily: AppFonts.INTER_Medium,
                     ),
-                    const SizedBox(width: 8),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
 
-                    //  Text('Health Sciences',style: TextStyle(color: AppColors.BROWN,fontSize: 24,fontFamily: AppFonts.INTER_Medium),),
-                  ],
-                ),
-                const SizedBox(height: 10),
+              GetBuilder<AdminBooksDetailsController>(
+                // init: AdminBooksDetailsController(),
+                builder: (context) {
+                  if (_controller.isLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-                GetBuilder<AdminBooksDetailsController>(
-                  // init: AdminBooksDetailsController(),
-                  builder: (context) {
-                    if (_controller.isLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-
-                    return ListView.builder(
+                  return Expanded(
+                    child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: _controller.books.length,
                       itemBuilder: (context, index) {
@@ -56,11 +69,11 @@ class AdminBooksDetailsScreen extends StatelessWidget {
                           id: book.id,
                         );
                       },
-                    );
-                  },
-                ),
-              ],
-            ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),
